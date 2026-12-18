@@ -1,0 +1,311 @@
+/* ==========================================================
+   Winways Chemtech – site scripts (Bootstrap 5)
+   ========================================================== */
+(function () {
+  "use strict";
+
+  /* ---------- Page loader: fade out once the page has loaded ---------- */
+  var loader = document.getElementById("siteLoader");
+  if (loader) {
+    var hideLoader = function () {
+      if (loader.classList.contains("is-hidden")) return;
+      loader.classList.add("is-hidden");
+      setTimeout(function () { if (loader.parentNode) loader.parentNode.removeChild(loader); }, 600);
+    };
+    if (document.readyState === "complete") hideLoader();
+    else window.addEventListener("load", hideLoader);
+    setTimeout(hideLoader, 3000); // never block the page for long on slow images
+  }
+
+  /* ---------- Deferred background video (starts after the page has loaded) ---------- */
+  var deferVideos = document.querySelectorAll("video[data-defer-src]");
+  if (deferVideos.length) {
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var startVideos = function () {
+      if (reduceMotion) return; // keep the poster image only
+      deferVideos.forEach(function (v) {
+        if (v.getAttribute("src")) return;
+        v.src = v.getAttribute("data-defer-src");
+        v.preload = "auto";
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      });
+    };
+    if (document.readyState === "complete") startVideos();
+    else window.addEventListener("load", startVideos);
+  }
+
+  /* ---------- Footer year ---------- */
+  var yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ---------- Highlight current page in nav ---------- */
+  var page = location.pathname.split("/").pop() || "index.html";
+  document.querySelectorAll(".site-header .nav-link[href]").forEach(function (a) {
+    var href = a.getAttribute("href");
+    if (href === page) {
+      a.classList.add("active");
+      a.setAttribute("aria-current", "page");
+    } else if (href !== "#") {
+      a.classList.remove("active");
+      a.removeAttribute("aria-current");
+    }
+  });
+  // section highlights: industry detail pages -> "Industries", About pages -> "About Us"
+  var sectionOf = { "career-apply.html": "careers.html", "thank-you-career.html": "careers.html", "thank-you-contact.html": "contact.html" };
+  var parentHref = /^industry-/.test(page) ? "industries.html" : /^blog-/.test(page) ? "blog.html" : sectionOf[page];
+  if (parentHref) {
+    var parentLink = document.querySelector('.site-header .nav-link[href="' + parentHref + '"]');
+    if (parentLink) parentLink.classList.add("active");
+  }
+  document.querySelectorAll(".site-header .dropdown-item[href]").forEach(function (a) {
+    if (a.getAttribute("href") === page) {
+      a.classList.add("active");
+      a.setAttribute("aria-current", "page");
+      var toggle = a.closest(".dropdown") && a.closest(".dropdown").querySelector(".dropdown-toggle");
+      if (toggle) toggle.classList.add("active");
+    }
+  });
+
+  /* ---------- Close mobile offcanvas after choosing a link ---------- */
+  var offcanvasEl = document.getElementById("mainNav");
+  if (offcanvasEl && window.bootstrap) {
+    offcanvasEl.querySelectorAll("a:not(.dropdown-toggle)").forEach(function (a) {
+      a.addEventListener("click", function () {
+        var oc = bootstrap.Offcanvas.getInstance(offcanvasEl);
+        if (oc) oc.hide();
+      });
+    });
+  }
+
+  /* ---------- Customer logo carousel ---------- */
+  // Customer logos – files live in assets/img/customers/<file>.png
+  var LOGOS = [
+    ["ultratech-cement", "UltraTech Cement"],
+    ["asian-paints", "Asian Paints"],
+    ["himalaya-herbals", "Himalaya Herbals"],
+    ["acc", "ACC"],
+    ["berger-paints", "Berger Paints"],
+    ["emami", "Emami"],
+    ["ramco-cement", "Ramco Cement"],
+    ["jsw", "JSW"],
+    ["birla-opus-paints", "Birla Opus Paints"],
+    ["pidilite", "Pidilite"],
+    ["agl", "AGL"],
+    ["astral", "Astral"],
+    ["kansai-nerolac", "Kansai Nerolac"],
+    ["century-panels", "Century Panels"],
+    ["indigo-paints", "Indigo Paints"],
+    ["signify", "Signify"],
+    ["jsw-paints", "JSW Paints"],
+    ["saint-gobain", "Saint-Gobain"],
+    ["jk-cement", "JK Cement"],
+    ["kajaria", "Kajaria"],
+    ["kemin", "Kemin"],
+    ["hil", "HIL"],
+    ["star-cement", "Star Cement"],
+    ["birla-white", "Birla White"],
+    ["shree-cement", "Shree Cement"],
+    ["universal-quartz", "Universal Quartz"],
+    ["cumi", "CUMI – Carborundum Universal"],
+    ["mapei", "Mapei"],
+    ["dr-batras", "Dr Batra's"],
+    ["normet", "Normet"]
+  ];
+
+  var track = document.getElementById("logoTrack");
+  if (track) {
+    function addLogo(l, clone) {
+      var item = document.createElement("div");
+      item.className = "logo-item";
+      if (clone) item.setAttribute("aria-hidden", "true");
+      var box = document.createElement("div");
+      box.className = "logo-item__img";
+      var img = document.createElement("img");
+      img.src = "assets/img/customers/" + l[0] + ".png";
+      img.alt = clone ? "" : l[1];
+      img.title = l[1];
+      img.decoding = "async";
+      box.appendChild(img);
+      var line = document.createElement("span");
+      line.className = "logo-item__line";
+      item.appendChild(box);
+      item.appendChild(line);
+      track.appendChild(item);
+    }
+    // the list twice, so the marquee can loop without a gap
+    LOGOS.forEach(function (l) { addLogo(l, false); });
+    LOGOS.forEach(function (l) { addLogo(l, true); });
+
+    /* Continuous marquee: logos glide left at a steady speed.
+       Arrows jump one logo; hover / touch pauses. */
+    var viewport = track.parentElement;
+    var SPEED = 60;            // pixels per second
+    var offset = 0;            // current shift (px, grows to the left)
+    var nudge = 0;             // remaining arrow jump to animate
+    var paused = false;
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var last = null;
+
+    function step() {
+      var first = track.children[0];
+      if (!first) return 0;
+      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return first.getBoundingClientRect().width + gap;
+    }
+    function loopWidth() { return step() * LOGOS.length; }
+    function render() {
+      var w = loopWidth();
+      if (w > 0) { offset = ((offset % w) + w) % w; }
+      track.style.transform = "translateX(" + (-offset) + "px)";
+    }
+    function frame(ts) {
+      if (last === null) last = ts;
+      var dt = Math.min(0.05, (ts - last) / 1000);
+      last = ts;
+      if (nudge !== 0) {
+        var move = nudge * Math.min(1, dt * 8);
+        if (Math.abs(nudge - move) < 0.5) { move = nudge; }
+        offset += move; nudge -= move;
+      } else if (!paused && !reduced) {
+        offset += SPEED * dt;
+      }
+      render();
+      requestAnimationFrame(frame);
+    }
+
+    track.style.transition = "none";
+    var prev = document.querySelector(".lc-prev");
+    var next = document.querySelector(".lc-next");
+    if (prev) prev.addEventListener("click", function () { nudge -= step(); });
+    if (next) next.addEventListener("click", function () { nudge += step(); });
+    viewport.addEventListener("mouseenter", function () { paused = true; });
+    viewport.addEventListener("mouseleave", function () { paused = false; });
+
+    // swipe support
+    var startX = null;
+    viewport.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; paused = true; }, { passive: true });
+    viewport.addEventListener("touchend", function (e) {
+      if (startX !== null) {
+        var dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 40) nudge += (dx < 0 ? 1 : -1) * step();
+      }
+      startX = null;
+      paused = false;
+    });
+
+    requestAnimationFrame(frame);
+  }
+  /* ---------- Scroll reveal ---------- */
+  var revealTargets = document.querySelectorAll(
+    ".section-head, .industry-card, .sourcing-text, .commit-item, .commit-img, .customers-head, .india-map, .cta-card, [data-reveal]"
+  );
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add("is-visible");
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    revealTargets.forEach(function (el, i) {
+      el.classList.add("reveal");
+      el.style.transitionDelay = (el.classList.contains("industry-card") ? (i % 4) * 80 : 0) + "ms";
+      io.observe(el);
+    });
+  }
+
+  /* ---------- Tooltips (e.g. brand icons on the Industries page) ---------- */
+  if (window.bootstrap && bootstrap.Tooltip) {
+    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+      new bootstrap.Tooltip(el, { customClass: "ww-tooltip", trigger: "hover focus" });
+    });
+  }
+
+  /* ---------- Image captcha on every form ----------
+     Draws a random 5-character code on a <canvas>; the visitor types it in.
+     Self-contained: no Google account, key or network needed.             */
+  var CAPTCHA_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";   // no 0/O, 1/I look-alikes
+
+  function drawCaptcha(wrap) {
+    var canvas = wrap.querySelector(".ww-captcha__img");
+    if (!canvas || !canvas.getContext) return;
+    var code = "";
+    for (var i = 0; i < 5; i++) code += CAPTCHA_CHARS.charAt(Math.floor(Math.random() * CAPTCHA_CHARS.length));
+    wrap.setAttribute("data-code", code);
+    var ctx = canvas.getContext("2d"), w = canvas.width, h = canvas.height;
+    var bg = ctx.createLinearGradient(0, 0, w, h);
+    bg.addColorStop(0, "#eef6fb"); bg.addColorStop(1, "#dbeaf5");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+    // noise lines and dots
+    for (var l = 0; l < 6; l++) {
+      ctx.strokeStyle = "rgba(35, 62, 129, " + (0.15 + Math.random() * 0.25) + ")";
+      ctx.lineWidth = 1 + Math.random();
+      ctx.beginPath();
+      ctx.moveTo(Math.random() * w, Math.random() * h);
+      ctx.bezierCurveTo(Math.random() * w, Math.random() * h, Math.random() * w, Math.random() * h, Math.random() * w, Math.random() * h);
+      ctx.stroke();
+    }
+    for (var d = 0; d < 40; d++) {
+      ctx.fillStyle = "rgba(26, 156, 197, " + Math.random() * 0.5 + ")";
+      ctx.fillRect(Math.random() * w, Math.random() * h, 2, 2);
+    }
+    // characters, each rotated and shifted a little
+    var colors = ["#233e81", "#1a9cc5", "#031b4e", "#1588b8"];
+    var step = (w - 24) / code.length;
+    for (var c = 0; c < code.length; c++) {
+      ctx.save();
+      ctx.translate(14 + step * c + step / 2, h / 2 + (Math.random() * 10 - 5));
+      ctx.rotate((Math.random() * 40 - 20) * Math.PI / 180);
+      ctx.font = "700 " + (24 + Math.floor(Math.random() * 6)) + "px 'Josefin Sans', Arial, sans-serif";
+      ctx.fillStyle = colors[c % colors.length];
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(code.charAt(c), 0, 2);
+      ctx.restore();
+    }
+    var input = wrap.querySelector(".ww-captcha__input");
+    if (input) input.value = "";
+  }
+
+  document.querySelectorAll(".ww-captcha").forEach(function (wrap) {
+    drawCaptcha(wrap);
+    // redraw once the web font has loaded so the letters use Josefin Sans
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { drawCaptcha(wrap); });
+    var btn = wrap.querySelector(".ww-captcha__refresh");
+    if (btn) btn.addEventListener("click", function () { drawCaptcha(wrap); var i = wrap.querySelector(".ww-captcha__input"); if (i) i.focus(); });
+    var input = wrap.querySelector(".ww-captcha__input");
+    if (input) input.addEventListener("input", function () {
+      wrap.classList.remove("is-invalid");
+      var err = wrap.querySelector(".ww-captcha__error"); if (err) err.hidden = true;
+    });
+  });
+
+  function captchaPassed(form) {
+    var wrap = form.querySelector(".ww-captcha");
+    if (!wrap) return true;                                        // form without a captcha
+    var input = wrap.querySelector(".ww-captcha__input");
+    var code = wrap.getAttribute("data-code") || "";
+    return !!input && input.value.trim().toUpperCase() === code;
+  }
+  /* ---------- Bootstrap form validation (contact / partner / career forms) ---------- */
+  document.querySelectorAll("form.needs-validation").forEach(function (form) {
+    form.addEventListener("submit", function (e) {
+      var fieldsOk = form.checkValidity();
+      var captchaOk = captchaPassed(form);
+      var wrap = form.querySelector(".ww-captcha");
+      if (wrap) {
+        var err = wrap.querySelector(".ww-captcha__error");
+        if (err) err.hidden = captchaOk;
+        wrap.classList.toggle("is-invalid", !captchaOk);
+        if (!captchaOk && wrap.querySelector(".ww-captcha__input").value.trim() !== "") drawCaptcha(wrap);
+      }
+      if (!fieldsOk || !captchaOk) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (fieldsOk && !captchaOk && wrap) wrap.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      form.classList.add("was-validated");
+    });
+  });
+})();

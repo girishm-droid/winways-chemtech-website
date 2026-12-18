@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="357" height="51" viewBox="0 0 357 51" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path id="Vector" d="M178.5 51C257.533 51 325.674 30.1208 357 0H351.066C320.131 28.7514 254.485 48.5908 178.5 48.5908C102.515 48.5908 36.8694 28.7514 5.93446 0H0C31.3264 30.1208 99.4678 51 178.5 51Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_radial_0_96)"/>
+<defs>
+<radialGradient id="paint0_radial_0_96" cx="0" cy="0" r="1" gradientTransform="matrix(185.887 -75.8363 -105.269 -133.915 178.487 87.7361)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#233E81"/>
+<stop offset="0.631373" stop-color="#1168A0"/>
+<stop offset="1" stop-color="#0091BE"/>
+</radialGradient>
+</defs>
+</svg>

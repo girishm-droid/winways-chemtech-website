@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="22" height="15" viewBox="0 0 22 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="flag-IN">
+<g clip-path="url(#clip0_0_21)">
+<rect width="22" height="15" rx="2" fill="white"/>
+<rect id="Rectangle" width="22" height="5" fill="#FF9933"/>
+<rect id="Rectangle_2" y="5" width="22" height="5" fill="white"/>
+<rect id="Rectangle_3" y="10" width="22" height="5" fill="#138808"/>
+<circle id="Ellipse" cx="11" cy="7.5" r="1.6" stroke-width="0.8" stroke="#000080"/>
+</g>
+<rect x="0.25" y="0.25" width="21.5" height="14.5" rx="1.75" stroke="#D5DEEA" stroke-width="0.5"/>
+</g>
+<defs>
+<clipPath id="clip0_0_21">
+<rect width="22" height="15" rx="2" fill="white"/>
+</clipPath>
+</defs>
+</svg>

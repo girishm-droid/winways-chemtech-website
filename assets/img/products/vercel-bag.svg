@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 860" width="460" height="860" role="img" aria-label="VERCEL Cellulose Ether MHEC 60003, 25 kg bag, specially manufactured for Winways">
+  <defs>
+    <linearGradient id="side" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#cfd3da"/>
+      <stop offset=".07" stop-color="#eff1f4"/>
+      <stop offset=".2" stop-color="#fcfcfd"/>
+      <stop offset=".8" stop-color="#fcfcfd"/>
+      <stop offset=".93" stop-color="#eceef2"/>
+      <stop offset="1" stop-color="#c8cdd5"/>
+    </linearGradient>
+    <linearGradient id="vshade" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#1b2a4a" stop-opacity=".10"/>
+      <stop offset=".08" stop-color="#1b2a4a" stop-opacity="0"/>
+      <stop offset=".9" stop-color="#1b2a4a" stop-opacity="0"/>
+      <stop offset="1" stop-color="#1b2a4a" stop-opacity=".14"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#14a85a"/>
+      <stop offset="1" stop-color="#00913f"/>
+    </linearGradient>
+    <linearGradient id="swoosh" x1="0" x2="1">
+      <stop offset="0" stop-color="#00a651" stop-opacity="0"/>
+      <stop offset=".3" stop-color="#00a651"/>
+      <stop offset="1" stop-color="#007a36"/>
+    </linearGradient>
+    <g id="petal" fill="none" stroke="#2b4a9a" stroke-width="44" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 0 C -235 -210 -262 -630 -175 -905 Q 0 -940 175 -905 C 262 -630 235 -210 0 0 Z"/>
+      <path d="M -175 -905 L 0 -500 L 175 -905 M 0 -500 L 0 0"/>
+    </g>
+    <clipPath id="bagClip">
+      <path id="bagShape" d="M44 34 Q230 12 416 34 Q446 38 442 72 Q454 430 442 788 Q446 824 414 828 Q230 850 46 828 Q14 824 18 788 Q6 430 18 72 Q14 38 44 34 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- floor shadow -->
+  <ellipse cx="230" cy="840" rx="214" ry="15" fill="#1b2a4a" opacity=".16"/>
+
+  <g clip-path="url(#bagClip)">
+    <!-- bag body -->
+    <rect x="0" y="0" width="460" height="860" fill="url(#side)"/>
+
+    <!-- CELLULOSE ETHER band -->
+    <path d="M0 62 Q230 50 460 62 L460 152 Q230 142 0 152 Z" fill="url(#band)"/>
+    <text x="230" y="120" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="38" letter-spacing="1.5" fill="#fff">CELLULOSE ETHER</text>
+
+    <!-- VERCEL oval logo -->
+    <g transform="translate(230 238)">
+      <ellipse rx="138" ry="42" fill="#fff" stroke="#00a14b" stroke-width="3.5"/>
+      <path d="M-138 8 C -112 50 98 62 146 -6 C 124 38 -24 58 -138 8 Z" fill="url(#swoosh)"/>
+      <text x="0" y="18" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="50" letter-spacing="2" fill="#231f20">VERCEL</text>
+    </g>
+
+    <!-- grade -->
+    <text x="230" y="336" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="34" letter-spacing="1" fill="#231f20">MHEC 60003</text>
+
+    <!-- manufactured-for band -->
+    <rect x="0" y="404" width="460" height="50" fill="url(#band)"/>
+    <text x="230" y="436" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" fill="#fff">The product is specially manufactured for</text>
+
+    <!-- Winways logo -->
+    <g transform="translate(110 520) scale(.036)"><use href="#petal"/><use href="#petal" transform="rotate(45)"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(135)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(225)"/><use href="#petal" transform="rotate(270)"/><use href="#petal" transform="rotate(315)"/></g>
+    <text x="152" y="534" font-family="'Century Gothic', 'Josefin Sans', Arial, sans-serif" font-size="40" letter-spacing="2" fill="#2b4a9a">WINWAYS</text>
+
+    <!-- details -->
+    <g font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" fill="#2b2b2b">
+      <text x="60" y="668">Made in China</text>
+      <text x="60" y="706">Net weight : 25 kg</text>
+      <text x="60" y="744">Batch No.</text>
+    </g>
+
+    <!-- printed label sticker -->
+    <g transform="translate(252 606) rotate(-5)">
+      <rect width="158" height="104" rx="2" fill="#ece9f7" stroke="#d8d3ec" stroke-width="1"/>
+      <g font-family="'Times New Roman', Times, serif" font-size="12.5" fill="#2b2b2b">
+        <text x="46" y="26">Made in China</text>
+        <text x="40" y="46">Net weight : 25 kg</text>
+        <text x="26" y="66">Batch No : 1001017001</text>
+        <text x="18" y="86">Mfg. date:NOV.03.2023</text>
+      </g>
+    </g>
+
+    <!-- fabric creases -->
+    <g fill="none" stroke="#1b2a4a" stroke-opacity=".05" stroke-width="6" stroke-linecap="round">
+      <path d="M40 360 Q120 372 150 392"/>
+      <path d="M330 300 Q380 330 430 336"/>
+      <path d="M36 590 Q90 600 120 620"/>
+      <path d="M350 770 Q390 790 428 794"/>
+    </g>
+
+    <!-- pillow shading -->
+    <rect x="0" y="0" width="460" height="860" fill="url(#vshade)"/>
+  </g>
+  <use href="#bagShape" fill="none" stroke="#b7bdc6" stroke-width="1.2"/>
+</svg>

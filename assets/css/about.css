@@ -1,0 +1,631 @@
+/* ==========================================================
+   Winways Chemtech – About group
+   about.html (Who We Are) · supplier-partner.html
+   Loaded after style.css
+   ========================================================== */
+
+:root { --ww-bg-tint: #eaf1f9; }
+
+.ab-eyebrow {
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 1.25;
+  letter-spacing: 2.5px;
+  color: var(--ww-cyan);
+  margin: 0 0 12px;
+}
+.ab-sub {
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.18;
+  color: var(--ww-navy);
+  margin: 0;
+}
+@media (max-width: 575.98px) {
+  .ab-eyebrow { font-size: 28px; letter-spacing: 1.5px; }
+  .ab-sub { font-size: 19px; line-height: 1.35; }
+}
+
+/* =================== ABOUT: Who we connect (flow) =================== */
+.ab-intro { padding-block: 124px 110px; }
+.ab-intro .ab-sub { margin-bottom: 69px; }
+
+.flow-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.flow-card {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 34px 30px;
+  background: #fff;
+  border: 1px solid #e3ebf5;
+  border-radius: 26px;
+  box-shadow: 0 10px 28px rgba(35, 62, 129, .07);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.flow-card:hover { transform: translateY(-6px); box-shadow: 0 18px 36px rgba(35, 62, 129, .12); }
+.flow-card__icon {
+  width: 64px; height: 64px;
+  border-radius: 21.333px;
+  background: #e8f6fb;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.flow-card__icon img { width: 32px; height: 32px; }
+.flow-card__title {
+  font-weight: 700;
+  font-size: 22px;
+  line-height: normal;
+  color: var(--ww-navy);
+  margin: 0;
+}
+.flow-card__text {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ww-text);
+  margin: 0;
+}
+.flow-card--featured {
+  border: 0;
+  background: linear-gradient(90deg, var(--ww-navy), var(--ww-ink));
+  box-shadow: 0 18px 40px rgba(35, 62, 129, .28);
+}
+.flow-card--featured:hover { box-shadow: 0 24px 48px rgba(35, 62, 129, .36); }
+.flow-card--featured .flow-card__icon { background: #fff; }
+.flow-card--featured .flow-card__title { color: #fff; }
+.flow-card--featured .flow-card__text { color: #c9dcf2; }
+
+.flow-connector {
+  width: 44px; height: 44px;
+  border-radius: 22px;
+  background: #e8f6fb;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.flow-connector img { width: 20px; height: 20px; }
+
+@media (max-width: 991.98px) {
+  .ab-intro { padding-block: 72px 64px; }
+  .ab-intro .ab-sub { margin-bottom: 40px; }
+  .flow-row { flex-direction: column; align-items: stretch; }
+  /* stacked: cards size to their content (flex-basis 0 collapsed them in a column) */
+  .flow-card { flex: 0 0 auto; min-height: 0; }
+  .flow-connector { flex: 0 0 auto; align-self: center; transform: rotate(90deg); }
+}
+@media (max-width: 575.98px) {
+  .ab-intro { padding-block: 48px; }
+  .flow-card { padding: 26px 22px; border-radius: 20px; }
+  .flow-card__title { font-size: 20px; }
+}
+
+/* =================== ABOUT: Who we are (team) =================== */
+.ab-team { background: var(--ww-bg-tint); padding-block: 109px 117px; }
+.ab-team__media { max-width: 543px; margin-left: 19px; }
+.ab-team__img { display: block; width: 100%; max-width: 516px; height: auto; margin: 47px auto 0; }
+.ab-team__facts {
+  font-size: 16px;
+  line-height: 25px;
+  color: #fd500d;
+  text-align: center;
+  margin: 15px 0 0;
+}
+.ab-team__title {
+  font-weight: 700;
+  font-size: 36px;
+  line-height: normal;
+  letter-spacing: 2px;
+  color: var(--ww-cyan);
+  margin: 41px 0 29px;
+}
+.ab-team__text {
+  font-size: 20px;
+  line-height: 32px;
+  color: #000;
+  margin: 0;
+  max-width: 608px;
+}
+.ab-team__text strong { font-weight: 700; }
+.ab-team__rule {
+  width: 64px; height: 4px;
+  border-radius: 2px;
+  background: var(--ww-cyan);
+  margin: 13px 0 20px;
+}
+.ab-team__text + .ab-team__text { margin-top: 32px; }
+.ab-team__text--narrow { max-width: 561px; }
+
+@media (max-width: 991.98px) {
+  .ab-team { padding-block: 64px; }
+  .ab-team__media { margin-inline: auto; }
+  .ab-team__img { margin-top: 0; }
+  .ab-team__title { margin-top: 0; }
+}
+@media (max-width: 575.98px) {
+  .ab-team { padding-block: 48px; }
+  .ab-team__title { font-size: 28px; margin-bottom: 18px; }
+  .ab-team__text { font-size: 17px; line-height: 28px; }
+  .ab-team__text + .ab-team__text { margin-top: 20px; }
+  .ab-team__facts { font-size: 14px; line-height: 22px; }
+}
+
+/* =================== ABOUT: Philosophy =================== */
+.ab-philo { padding-block: 115px 80px; }
+.ab-philo__title {
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 1.2;
+  color: var(--ww-cyan);
+  margin: 0 0 11px;
+}
+.ab-philo__lead {
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--ww-muted);
+  margin: 0;
+}
+
+.philo-diagram { position: relative; margin-top: 30px; }
+.philo-centre { text-align: center; }
+.philo-centre img { width: 229px; max-width: 100%; height: auto; display: block; margin: 0 auto 19px; }
+.philo-centre p {
+  font-size: 24px;
+  line-height: 28px;
+  color: #2b2a29;
+  margin: 0;
+}
+.philo-ring { display: none; }
+
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+.pillar-card {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  min-height: 140px;
+  padding: 24px 20px;
+  background: #fff;
+  border: 1px solid #e3ebf5;
+  border-radius: 14px;
+  filter: drop-shadow(0 6px 11px rgba(35, 62, 129, .07));
+  transition: transform .3s ease;
+}
+.pillar-card:hover { transform: translateY(-4px); }
+.pillar-icon {
+  position: relative;
+  width: 79.45px; height: 79.45px;
+  flex-shrink: 0;
+}
+.pillar-icon img { position: absolute; max-width: none; }
+.pillar-icon .pi-full { inset: 0; width: 100%; height: 100%; }
+.pillar-card__title {
+  font-weight: 700;
+  font-size: 20.724px;
+  line-height: 25.905px;
+  color: var(--ww-navy);
+  margin: 0 0 4px;
+}
+.pillar-card__sub {
+  position: relative;
+  display: inline-block;
+  font-weight: 700;
+  font-size: 14.483px;
+  line-height: normal;
+  color: #254082;
+  padding-bottom: 12px;
+}
+.pillar-card__sub img { position: absolute; max-width: none; height: auto; }
+.pillar-card__sub .ps-line { left: 7.64px; top: 18.6px; }
+.pillar-card__sub .ps-arrow { top: 17.8px; }
+
+.philo-quote { text-align: center; margin-top: 59px; }
+.philo-quote__icon { width: 56px; height: 56px; display: block; margin: 0 auto 12px; }
+.philo-quote blockquote {
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 1.4;
+  color: var(--ww-navy);
+  max-width: 770px;
+  margin: 0 auto 14px;
+}
+.philo-quote blockquote strong { font-weight: 700; color: var(--ww-cyan); }
+.philo-quote figcaption {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.philo-quote__line { width: 48px; height: 3px; background: var(--ww-cyan); }
+.philo-quote__name { font-weight: 700; font-size: 20px; color: var(--ww-navy); }
+.philo-quote__role { font-weight: 500; font-size: 18px; color: var(--ww-text); }
+
+/* desktop composition: ring in the middle, 4 cards at the corners */
+@media (min-width: 1200px) {
+  .philo-diagram { height: 462px; margin-top: 30px; }
+  .philo-ring {
+    display: block;
+    position: absolute;
+    left: 27.84%; top: 0;
+    width: 44.24%; height: 100%;
+    overflow: visible;
+  }
+  .philo-centre {
+    position: absolute;
+    left: 0; right: 0; top: 159px;
+    margin-inline: auto;
+    width: 441px;
+  }
+  .pillar-grid { display: block; margin: 0; }
+  .pillar-card { position: absolute; width: 32%; z-index: 1; padding: 24px 4px 24px 20px; }
+  .pillar-card__title { white-space: nowrap; }
+  .pillar-card:nth-child(1) { left: 0;  top: 62px; }
+  .pillar-card:nth-child(2) { right: 0; top: 59px; }
+  .pillar-card:nth-child(3) { left: 0;  top: 271px; }
+  .pillar-card:nth-child(4) { right: 0; top: 271px; }
+  .pillar-card:nth-child(1) { padding-block: 31px; min-height: 143px; }
+  .pillar-card:nth-child(n+2) { padding-left: 24px; }
+}
+@media (max-width: 991.98px) {
+  .ab-philo { padding-block: 64px; }
+}
+@media (max-width: 767.98px) {
+  .pillar-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 575.98px) {
+  .ab-philo { padding-block: 48px; }
+  .ab-philo__title { font-size: 28px; }
+  .ab-philo__lead { font-size: 17px; }
+  .philo-centre p { font-size: 20px; line-height: 26px; }
+  .pillar-card { gap: 14px; padding: 18px 16px; min-height: 0; }
+  .pillar-icon { transform: scale(.85); transform-origin: left center; margin-right: -12px; }
+  .pillar-card__title { font-size: 18px; line-height: 23px; }
+  .philo-quote blockquote { font-size: 22px; }
+  .philo-quote__name { font-size: 18px; }
+  .philo-quote__role { font-size: 16px; }
+}
+
+/* =================== SUPPLIER: Hero =================== */
+.sp-hero { padding-block: 64px; overflow: hidden; }
+.sp-hero__eyebrow {
+  position: relative;
+  display: inline-block;
+  font-weight: 700;
+  font-size: 27.191px;
+  line-height: normal;
+  color: #254082;
+  padding-bottom: 26px;
+  margin-bottom: 38px;
+}
+.sp-hero__swoosh { position: absolute; left: 17px; top: 33px; width: 197px; height: 19.9px; max-width: none; }
+.sp-hero__title {
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.1;
+  color: var(--ww-navy);
+  max-width: 482px;
+  margin: 0 0 28px;
+}
+.sp-hero__sub {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ww-cyan);
+  margin: 0 0 26px;
+}
+.btn-ww-quote {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 32px;
+  border-radius: 8px;
+  background: var(--ww-navy);
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1;
+  border: 0;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+.btn-ww-quote:hover,
+.btn-ww-quote:focus-visible {
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(35, 62, 129, .35);
+  filter: brightness(1.08);
+}
+.sp-hero__img { display: block; width: 100%; max-width: 686px; height: auto; margin-left: auto; }
+@media (min-width: 992px) {
+  .sp-hero { min-height: 662px; display: flex; align-items: center; padding-block: 40px; }
+  .sp-hero > .container-xl { width: 100%; }
+  .sp-hero__copy { margin-left: -9px; }
+  .sp-hero__img { margin-right: -57px; width: calc(100% + 57px); max-width: none; }
+}
+@media (max-width: 991.98px) {
+  /* stacked: photo on top, then text – same as the Home and Careers heroes */
+  .sp-hero { padding-block: 40px 64px; }
+  .sp-hero__img { margin-inline: auto; max-width: 680px; }
+}
+@media (max-width: 575.98px) {
+  .sp-hero { padding-block: 24px 48px; }
+  .sp-hero__eyebrow { font-size: 22px; margin-bottom: 26px; }
+  .sp-hero__swoosh { width: 160px; height: 16px; top: 27px; left: 13px; }
+  .sp-hero__title { font-size: 30px; }
+  .sp-hero__sub { font-size: 14px; }
+}
+
+/* =================== SUPPLIER: Extended arm hub =================== */
+.sp-arm { background: var(--ww-bg-tint); padding-block: 76px 113px; }
+.sp-arm__title {
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 1.25;
+  color: var(--ww-cyan-2);
+  margin: 0 0 12px;
+}
+.sp-arm .ab-sub { margin-bottom: 83px; }
+
+.arm-hub { position: relative; }
+.arm-stage {
+  position: relative;
+  width: 475px;
+  max-width: 100%;
+  aspect-ratio: 475 / 446;
+  margin: 0 auto 40px;
+}
+.arm-stage > img { position: absolute; max-width: none; }
+.arm-map   { left: 8.947%; top: 0;  width: 82.526%; height: 100%; }
+.arm-ring-outer { left: 12.105%; top: 6.502%; width: 75.789%; height: auto; }
+.arm-ring-inner { left: 21.579%; top: 16.592%; width: 56.842%; height: auto; }
+.arm-connectors { display: none; }
+.arm-dot { display: none; }
+.arm-centre {
+  position: absolute;
+  left: 28.947%; top: 24.439%;
+  width: 42.105%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px;
+  background-image: linear-gradient(135deg, #2c4c9c 0%, #031b4e 71.429%);
+  box-shadow: 0 16px 40px rgba(26, 156, 197, .35);
+  text-align: center;
+  white-space: nowrap;
+}
+.arm-centre__kicker { font-weight: 600; font-size: 13px; letter-spacing: 2.08px; color: #7fd3ef; }
+.arm-centre__title { font-weight: 700; font-size: 24px; line-height: 1.1; color: #fff; }
+.arm-centre__foot { font-size: 13px; color: #c9d6ee; }
+.arm-centre { animation: armPulse 4s ease-in-out infinite; }
+@keyframes armPulse { 0%,100% { box-shadow: 0 16px 40px rgba(26,156,197,.35); } 50% { box-shadow: 0 16px 56px rgba(26,156,197,.6); } }
+
+.arm-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.arm-card {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 20px 22px;
+  background: #fff;
+  border: 1px solid #e3eaf3;
+  border-radius: 18px;
+  box-shadow: 0 10px 26px rgba(3, 27, 78, .07);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.arm-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(3, 27, 78, .11); }
+.arm-card__icon {
+  width: 52px; height: 52px;
+  border-radius: 26px;
+  background: #eaf5fb;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.arm-card__icon img { width: 24px; height: 24px; }
+.arm-card__title {
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.25;
+  color: var(--ww-ink);
+  margin: 0 0 6px;
+}
+.arm-card__text {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #4a5a75;
+  margin: 0;
+}
+
+@media (min-width: 1200px) {
+  .arm-hub { height: 460px; }
+  .arm-stage {
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    width: 475px; height: 446px;
+    margin: 0 auto;
+    aspect-ratio: auto;
+  }
+  .arm-map { left: 42px; top: 1px; width: 392px; height: 446px; }
+  .arm-ring-outer { left: 57.5px; top: 30px; width: 360px; }
+  .arm-ring-inner { left: 102.5px; top: 75px; width: 270px; }
+  .arm-centre { left: 137.5px; top: 110px; width: 200px; height: 200px; }
+  .arm-connectors { display: block; left: 0; top: 69px; width: 475px; height: 281.5px; }
+  .arm-cards { display: block; }
+  .arm-card { position: absolute; width: 30.126%; z-index: 1; }
+  .arm-card:nth-child(1) { left: 0; top: 4px; }
+  .arm-card:nth-child(2) { right: 0; top: 4px; }
+  .arm-card:nth-child(3) { left: 0; top: 275px; }
+  .arm-card:nth-child(4) { right: 0; top: 295px; }
+  .arm-dot {
+    display: block;
+    position: absolute;
+    width: 10px; height: 10px;
+    z-index: 2;
+  }
+  .arm-dot--tl { left: calc(30.126% - 5px); top: 65px; }
+  .arm-dot--tr { right: calc(30.126% - 5px); top: 65px; }
+  .arm-dot--bl { left: calc(30.126% - 5px); top: 345px; }
+  .arm-dot--br { right: calc(30.126% - 5px); top: 345px; }
+}
+@media (max-width: 991.98px) {
+  .sp-arm { padding-block: 64px; }
+  .sp-arm .ab-sub { margin-bottom: 40px; }
+}
+@media (max-width: 767.98px) {
+  .arm-cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 575.98px) {
+  .sp-arm { padding-block: 48px; }
+  .sp-arm__title { font-size: 28px; }
+  .arm-centre__title { font-size: 19px; }
+  .arm-centre__kicker, .arm-centre__foot { font-size: 11px; }
+  .arm-centre { gap: 3px; }
+}
+
+/* =================== SUPPLIER: Why Winways =================== */
+.sp-why { padding-block: 83px 100px; }
+.sp-why__img { display: block; width: 100%; max-width: 536px; height: auto; }
+.sp-why__title {
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 50px;
+  color: var(--ww-cyan-2);
+  margin: 0 0 -7px;
+}
+.sp-why__sub {
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 50px;
+  color: var(--ww-navy);
+  margin: 0 0 -8px;
+}
+.sp-why__tag {
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 38px;
+  letter-spacing: 1.1px;
+  color: #8a97ab;
+  margin: 0 0 83px;
+}
+.sp-commits { display: flex; flex-direction: column; gap: 62px; }
+.sp-commits .commit-icon--blue,
+.sp-commits .commit-icon--teal { width: 85px; height: 85px; border-radius: 21.25px; }
+.sp-commits .commit-icon:first-child { }
+@media (min-width: 992px) {
+  .sp-why__img { margin-top: 116px; margin-left: -19px; }
+}
+@media (max-width: 991.98px) {
+  .sp-why { padding-block: 64px; }
+  .sp-why__img { margin-inline: auto; }
+  .sp-why__tag { margin-bottom: 40px; }
+}
+@media (max-width: 575.98px) {
+  .sp-why { padding-block: 48px; }
+  .sp-why__title { font-size: 28px; line-height: 1.3; margin: 0 0 6px; }
+  .sp-why__sub { font-size: 19px; line-height: 1.35; margin: 0 0 8px; }
+  .sp-why__tag { font-size: 17px; line-height: 1.5; letter-spacing: .5px; }
+  .sp-commits { gap: 32px; }
+  .sp-commits .commit-icon--blue,
+  .sp-commits .commit-icon--teal { width: 68px; height: 68px; border-radius: 17px; }
+  .sp-commits .commit-icon > img { transform: scale(.8); }
+}
+
+/* =================== SUPPLIER: Investing / gallery =================== */
+.sp-invest { background: var(--ww-bg-tint); padding-block: 123px 155px; }
+.sp-invest__title {
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 1.1;
+  color: var(--ww-cyan-2);
+  margin: 0 0 13px;
+}
+.sp-invest__sub {
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: 1.2px;
+  color: var(--ww-navy);
+  margin: 0 0 18px;
+}
+.sp-invest__text {
+  font-size: 16px;
+  line-height: 1.25;
+  color: var(--ww-text);
+  max-width: 316px;
+  margin: 0;
+}
+/* Two rows: row 1 = one 2/3-wide photo + one 1/3 photo; row 2 = three 1/3 photos */
+.sp-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 270px;
+  gap: 25px;
+  max-width: 808px;
+  margin-left: auto;
+}
+.sp-gallery .sp-tile--wide { grid-column: span 2; }
+.sp-tile {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 10px 24px rgba(3, 27, 78, .08);
+  transition: box-shadow .4s ease;
+  outline: none;
+  isolation: isolate;
+}
+.sp-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+.sp-tile:hover { box-shadow: 0 16px 32px rgba(3, 27, 78, .16); }
+.sp-tile:hover img { transform: scale(1.05); }
+.sp-tile:focus-visible { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--ww-cyan); }
+
+/* Caption – navy bar always visible at the bottom of each photo */
+.sp-tip {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 12px 12px 10px;
+  background: rgba(35, 62, 129, .94);
+  color: #fff;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.3;
+  letter-spacing: .3px;
+  text-align: center;
+  pointer-events: none;
+}
+/* pull the copy slightly left only where the screen has room for it */
+@media (min-width: 1340px) {
+  .sp-invest__copy { margin-left: -29px; }
+}
+@media (max-width: 991.98px) {
+  .sp-invest { padding-block: 64px; }
+  .sp-gallery { margin: 0 auto; }
+}
+@media (max-width: 575.98px) {
+  .sp-invest { padding-block: 48px; }
+  .sp-invest__title { font-size: 28px; }
+  .sp-invest__sub { font-size: 19px; }
+  /* phones: 2 columns – the wide photo runs full width, the other four form a 2x2 grid */
+  .sp-gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: auto; gap: 12px; }
+  .sp-gallery .sp-tile { aspect-ratio: 4 / 3.4; border-radius: 12px; min-height: 0; }
+  .sp-gallery .sp-tile--wide { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+  .sp-tip { font-size: 13px; padding: 7px 8px 6px; letter-spacing: 0; }
+}

@@ -15,7 +15,7 @@
   "use strict";
 
   /* The only place to change when the API moves (e.g. to the live https address). */
-  var API_BASE = "https://crmapi.winwayschemtech.com/crm/WinwaysWebsite/";
+  var API_BASE = "https://crmapiopportunity.winwayschemtech.com/crm/WinwaysWebsite/";
   // Local testing (Opportunity API running in Visual Studio):
   // var API_BASE = "http://localhost:53777/crm/WinwaysWebsite/";
 

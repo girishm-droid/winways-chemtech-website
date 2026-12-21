@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-960 -960 1920 1920" width="512" height="512">
   <defs>
-    <g id="petal" fill="none" stroke="#1d9ac7" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
+    <g id="petal" fill="none" stroke="#1d9ac7" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
       <path stroke-opacity=".9" d="M0 0 C -235 -210 -262 -630 -175 -905 Q 0 -940 175 -905 C 262 -630 235 -210 0 0 Z"/>
       <path d="M -175 -905 L 0 -500 L 175 -905 M 0 -500 L 0 0"/>
     </g>

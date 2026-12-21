@@ -1041,13 +1041,16 @@ main > section.blog-grid, main > section.apply-main { padding-top: 0 !important;
   main > section.blog-grid, main > section.apply-main { padding-bottom: 32px !important; }
 }
 
-/* Same swoosh heading everywhere (matches Careers "Empowered Growth") */
-html body .hero-eyebrow, html body .sp-hero__eyebrow { font-size: 27px; line-height: 40.5px; }
-html body .hero-eyebrow .hero-swoosh, html body .sp-hero__eyebrow .sp-hero__swoosh { position: absolute; left: 17px; top: 33px; width: 228px; height: 23px; max-width: none; }
-html body .pillar-card__sub { line-height: 21.7px; }
-html body .pillar-card__sub .ps-line { left: 9.1px; top: 18px; width: 122.3px; height: 12.3px; }
-html body .pillar-card__sub .ps-arrow { display: none; }
+/* Brand eyebrow logos (Effortless Sourcing, Empowered Growth, Expanding Reach, Enduring Impact):
+   one SVG each, all drawn at the same letter size */
+.hero-eyebrow, .sp-hero__eyebrow { padding-bottom: 0; line-height: 0; }
+html body .sp-hero__eyebrow { padding-bottom: 0; margin-bottom: 34px; }
+.eyebrow-logo { display: block; width: var(--w); max-width: none; height: auto; }
+.pillar-card__sub { line-height: 0; margin-top: 4px; }
 @media (max-width: 575.98px) {
-  html body .hero-eyebrow, html body .sp-hero__eyebrow { font-size: 22px; line-height: 33px; }
-  html body .hero-eyebrow .hero-swoosh, html body .sp-hero__eyebrow .sp-hero__swoosh { left: 13.9px; top: 26.9px; width: 185.8px; height: 18.7px; }
+  .hero-eyebrow .eyebrow-logo, .sp-hero__eyebrow .eyebrow-logo { width: calc(var(--w) * .8); }
+  html body .sp-hero__eyebrow { margin-bottom: 24px; }
+}
+@media (max-width: 991.98px) {
+  :has(> .hero-eyebrow) .eyebrow-logo, :has(> .sp-hero__eyebrow) .eyebrow-logo { margin-inline: auto; }
 }

@@ -5,18 +5,18 @@
 
 :root {
   --ww-navy: #233e81;
-  --ww-navy-2: #2d57b3;
+  --ww-navy-2: #233e81;
   --ww-ink: #031b4e;
   --ww-cyan: #1a9cc5;
-  --ww-cyan-2: #0091be;
-  --ww-sky: #7fd0ee;
+  --ww-cyan-2: #1a9cc5;
+  --ww-sky: #eaf1f9;
   --ww-muted: #6b7a90;
-  --ww-grey: #707070;
-  --ww-text: #4d4d4d;
+  --ww-grey: #6b7a90;
+  --ww-text: #031b4e;
   --ww-bg-soft: #eaf1f9;
   --ww-border: #dce5f0;
-  --ww-orange: #f26b21;
-  --ww-orange-dk: #e0601a;
+  --ww-orange: #1a9cc5;
+  --ww-orange-dk: #1a9cc5;
   --ww-header-h: 90px;
 
   --bs-body-font-family: "Josefin Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -139,14 +139,14 @@ img { max-width: 100%; }
 .ww-captcha__img {
   display: block;
   width: 170px; height: 52px;
-  border: 1px solid #cfe0ee;
+  border: 1px solid #dce5f0;
   border-radius: 10px;
   user-select: none;
 }
 .ww-captcha__refresh {
   flex: 0 0 auto;
   width: 44px; height: 44px;
-  border: 1px solid #cfe0ee;
+  border: 1px solid #dce5f0;
   border-radius: 50%;
   background: #fff;
   color: var(--ww-navy);
@@ -187,7 +187,7 @@ img { max-width: 100%; }
 .site-header .nav-link {
   font-weight: 600;
   font-size: 17px;
-  color: #000;
+  color: #031b4e;
   line-height: 30px;
   padding: 0 !important;
   transition: color .2s ease;
@@ -198,7 +198,7 @@ img { max-width: 100%; }
 .site-header .nav-link:hover,
 .site-header .nav-link:focus-visible,
 .site-header .nav-link.show { color: var(--ww-cyan); }
-.site-header .nav-link.active { color: #000; }
+.site-header .nav-link.active { color: #031b4e; }
 .site-header .nav-dropdown .dropdown-item.active { background: var(--ww-bg-soft); color: var(--ww-navy); }
 
 .site-header .dropdown-toggle::after { display: none; }
@@ -209,7 +209,7 @@ img { max-width: 100%; }
   min-width: 346px;
   padding: 12px 10px;
   margin-top: 16px !important;
-  border: 1px solid #e6ebf2;
+  border: 1px solid #dce5f0;
   border-radius: 12px;
   box-shadow: 0 12px 28px rgba(3, 27, 78, .12);
 }
@@ -225,14 +225,14 @@ img { max-width: 100%; }
 }
 .nav-dropdown .dropdown-item:hover,
 .nav-dropdown .dropdown-item:focus {
-  background: #eef6fc;
+  background: #eaf1f9;
   color: var(--ww-cyan);
 }
 .dd-icon {
   width: 42px; height: 42px;
   display: inline-flex; align-items: center; justify-content: center;
   border-radius: 50%;
-  background: #e6f3fa;
+  background: #eaf1f9;
   color: var(--ww-cyan);
   font-size: 19px;
   flex-shrink: 0;
@@ -259,13 +259,13 @@ img { max-width: 100%; }
     height: 100dvh;
     background: #fff;
   }
-  .site-header .offcanvas-header { border-bottom: 1px solid #eef1f6; }
+  .site-header .offcanvas-header { border-bottom: 1px solid #dce5f0; }
   .site-header .offcanvas-body { overflow-y: auto; }
   .offcanvas-body .dropdown-toggle { display: flex; align-items: center; justify-content: space-between; }
   .offcanvas-body .navbar-nav { gap: 0; }
   .offcanvas-body .nav-link {
     padding: 14px 4px !important;
-    border-bottom: 1px solid #eef1f6;
+    border-bottom: 1px solid #dce5f0;
     font-size: 18px;
   }
   .nav-dropdown {
@@ -316,7 +316,7 @@ img { max-width: 100%; }
   display: inline-block;
   font-weight: 700;
   font-size: 27px;
-  color: #254082;
+  color: #233e81;
   padding-bottom: 14px;
   margin-bottom: 34px;
 }
@@ -495,7 +495,7 @@ img { max-width: 100%; }
 
 /* ---------- Our Sourcing / Globe ---------- */
 .sourcing {
-  background: #000c23;
+  background: #031b4e;
   padding-block: 82px 0;
   overflow: hidden;
 }
@@ -576,8 +576,8 @@ img { max-width: 100%; }
   transition: transform .3s ease;
 }
 .commit-item:hover .commit-icon { transform: translateY(-4px) rotate(-3deg); }
-.commit-icon--blue { background: #e0f2fe; }
-.commit-icon--teal { background: #e5faf8; }
+.commit-icon--blue { background: #eaf1f9; }
+.commit-icon--teal { background: #eaf1f9; }
 .commit-icon .shield-a { position: absolute; left: 16px; top: 12px; width: 49.85px; height: 57.07px; }
 .commit-icon .shield-b { position: absolute; left: 22px; top: 18.4px; width: 37.7px; height: auto; }
 .commit-item__title {
@@ -694,7 +694,7 @@ img { max-width: 100%; }
 
 /* ---------- Our Customers ---------- */
 .customers {
-  background: linear-gradient(180deg, var(--ww-bg-soft), #e1ebf6);
+  background: linear-gradient(180deg, var(--ww-bg-soft), #eaf1f9);
   padding-block: 112px 94px;
 }
 .india-map {
@@ -770,7 +770,7 @@ img { max-width: 100%; }
   color: #fff;
   font-size: max(13px, 2.205cqw);   /* stays readable on phones */
 }
-.im-tag--hq small { color: #7fd3ef; font-weight: 500; font-size: max(11px, 1.575cqw); }
+.im-tag--hq small { color: #eaf1f9; font-weight: 500; font-size: max(11px, 1.575cqw); }
 
 .customers-head { margin-bottom: 32px; }
 .customers-lead { font-size: 18px; color: var(--ww-ink); margin: 7px 0 0; }
@@ -782,12 +782,12 @@ img { max-width: 100%; }
   border-radius: 20px;
   display: inline-flex; align-items: center; justify-content: center;
   background: #fff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #dce5f0;
   transition: background .2s ease, transform .2s ease;
 }
 .lc-btn.lc-next { background: var(--ww-navy); border-color: var(--ww-navy); }
 .lc-btn:hover { transform: scale(1.08); }
-.lc-btn.lc-prev:hover { background: #eef3fa; }
+.lc-btn.lc-prev:hover { background: #eaf1f9; }
 
 .logo-carousel__viewport { overflow: hidden; }
 /* 3 logos visible at a time on every screen size */
@@ -821,7 +821,7 @@ img { max-width: 100%; }
   transition: transform .3s ease;
 }
 .logo-item:hover .logo-item__img img { transform: scale(1.06); }
-.logo-item__line { width: 100%; height: 1px; background: #c9d4e3; margin-top: 30px; }
+.logo-item__line { width: 100%; height: 1px; background: #dce5f0; margin-top: 30px; }
 
 @media (min-width: 992px) {
   .customers-head, .logo-carousel { margin-left: 25px; }
@@ -872,7 +872,7 @@ img { max-width: 100%; }
 
 /* ---------- Footer ---------- */
 .site-footer {
-  background: linear-gradient(180deg, var(--ww-ink), #0a2a6e);
+  background: linear-gradient(180deg, var(--ww-ink), #233e81);
   color: #fff;
   /* contain the footer row's negative gutter margin (gy-5) so it can't pull
      the footer up over the section above it */
@@ -1040,3 +1040,6 @@ main > section.blog-grid, main > section.apply-main { padding-top: 0 !important;
   main > section.blog-intro, main > section.apply-intro { padding-top: 32px !important; padding-bottom: 16px !important; }
   main > section.blog-grid, main > section.apply-main { padding-bottom: 32px !important; }
 }
+
+/* Palette: captcha border (overrides Bootstrap #dee2e6) */
+.ww-captcha__input.form-control { border-color: #dce5f0; }

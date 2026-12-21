@@ -17,14 +17,14 @@
 .iti .iti__selected-country:hover,
 .iti .iti__selected-country:focus-visible { background: rgba(35, 62, 129, .05); }
 .iti .iti__selected-country-primary { padding: 0; gap: 8px; }
-.iti .iti__arrow { border-top-color: #6b7a90; margin-left: 2px; }
-.iti .iti__arrow--up { border-bottom-color: #6b7a90; }
-.iti .iti__selected-dial-code { color: #6b7a90; font-weight: 500; margin-left: 12px; }
+.iti .iti__arrow { border-top-color: #555; margin-left: 2px; }
+.iti .iti__arrow--up { border-bottom-color: #555; }
+.iti .iti__selected-dial-code { color: #707070; font-weight: 500; margin-left: 12px; }
 .iti .iti__flag { box-shadow: 0 0 0 1px rgba(0, 0, 0, .08); border-radius: 2px; }
 
 /* dropdown list with search, like a clean menu card */
 .iti__dropdown-content {
-  border: 1px solid #dce5f0;
+  border: 1px solid #e2e8f0;
   border-radius: 12px;
   box-shadow: 0 16px 40px rgba(3, 27, 78, .14);
   overflow: hidden;
@@ -41,9 +41,9 @@
 }
 .iti__country-list { max-height: 240px; }
 .iti__country { padding: 10px 14px; font-size: 15px; }
-.iti__country.iti__highlight { background: #eaf1f9; }
-.iti__country-name { color: #031b4e; font-weight: 500; }
-.iti__dial-code { color: #6b7a90; }
+.iti__country.iti__highlight { background: #eef3fa; }
+.iti__country-name { color: #1d2433; font-weight: 500; }
+.iti__dial-code { color: #707070; }
 
 /* error message: the field is wrapped by .iti, so show the message from the wrapper */
 .was-validated .iti:has(input:invalid) ~ .invalid-feedback { display: block; }

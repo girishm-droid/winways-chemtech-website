@@ -1040,3 +1040,14 @@ main > section.blog-grid, main > section.apply-main { padding-top: 0 !important;
   main > section.blog-intro, main > section.apply-intro { padding-top: 32px !important; padding-bottom: 16px !important; }
   main > section.blog-grid, main > section.apply-main { padding-bottom: 32px !important; }
 }
+
+/* Same swoosh heading everywhere (matches Careers "Empowered Growth") */
+html body .hero-eyebrow, html body .sp-hero__eyebrow { font-size: 27px; line-height: 40.5px; }
+html body .hero-eyebrow .hero-swoosh, html body .sp-hero__eyebrow .sp-hero__swoosh { position: absolute; left: 17px; top: 33px; width: 228px; height: 23px; max-width: none; }
+html body .pillar-card__sub { line-height: 21.7px; }
+html body .pillar-card__sub .ps-line { left: 9.1px; top: 18px; width: 122.3px; height: 12.3px; }
+html body .pillar-card__sub .ps-arrow { display: none; }
+@media (max-width: 575.98px) {
+  html body .hero-eyebrow, html body .sp-hero__eyebrow { font-size: 22px; line-height: 33px; }
+  html body .hero-eyebrow .hero-swoosh, html body .sp-hero__eyebrow .sp-hero__swoosh { left: 13.9px; top: 26.9px; width: 185.8px; height: 18.7px; }
+}

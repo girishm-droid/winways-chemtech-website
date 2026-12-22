@@ -20,12 +20,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link href="assets/css/style.css?v=20261222v28" rel="stylesheet">
-  <link href="assets/css/forms.css?v=20261222v28" rel="stylesheet">
-  <link href="assets/css/industries.css?v=20261222v28" rel="stylesheet">
+  <link href="assets/css/style.css?v=20261222v29" rel="stylesheet">
+  <link href="assets/css/forms.css?v=20261222v29" rel="stylesheet">
+  <link href="assets/css/industries.css?v=20261222v29" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/intl-tel-input@24.8.2/build/css/intlTelInput.min.css" rel="stylesheet">
-  <link href="assets/css/phone-input.css?v=20261222v28" rel="stylesheet">
-  <link href="assets/css/details.css?v=20261222v28" rel="stylesheet">
+  <link href="assets/css/phone-input.css?v=20261222v29" rel="stylesheet">
+  <link href="assets/css/details.css?v=20261222v29" rel="stylesheet">
 </head>
 <body>
   <!-- ============ PAGE LOADER ============ -->
@@ -38,7 +38,7 @@
   </div>
 
   <!-- ============ HEADER / NAV (shared: assets/js/layout.js) ============ -->
-  <script src="assets/js/layout.js?v=20261222v28" data-part="header"></script>
+  <script src="assets/js/layout.js?v=20261222v29" data-part="header"></script>
 
   <main>
     <!-- ============ BREADCRUMB BANNER ============ -->
@@ -96,12 +96,19 @@
             <table class="pd-grades__table">
               <thead><tr><th scope="col">Grade</th><th scope="col">Key Characteristics / Application Focus</th><th scope="col" class="pd-grades__dlh">Technical Data Sheet</th></tr></thead>
               <tbody>
-                <tr><th scope="row">VERCEL TA M19S</th><td>High-performance MHEC for superior workability and water retention.</td><td class="pd-grades__dl"><button type="button" class="pd-tds" data-tds-grade="VERCEL TA M19S" aria-label="Download TDS for VERCEL TA M19S"><i class="bi bi-download"></i> Download TDS</button></td></tr>
-                <tr><th scope="row">VERCEL TA M60K</th><td>Versatile MHEC grade for balanced performance in cementitious systems.</td><td class="pd-grades__dl"><button type="button" class="pd-tds" data-tds-grade="VERCEL TA M60K" aria-label="Download TDS for VERCEL TA M60K"><i class="bi bi-download"></i> Download TDS</button></td></tr>
+                <tr class="pd-grades__group"><th scope="rowgroup" colspan="3">General-Purpose Grades</th></tr>
                 <tr><th scope="row">VERCEL MHEC 0108</th><td>Excellent rheology control for smooth application.</td><td class="pd-grades__dl"><button type="button" class="pd-tds" data-tds-grade="VERCEL MHEC 0108" aria-label="Download TDS for VERCEL MHEC 0108"><i class="bi bi-download"></i> Download TDS</button></td></tr>
                 <tr><th scope="row">VERCEL MHEC 60003</th><td>High-efficiency grade for strong water retention.</td><td class="pd-grades__dl"><button type="button" class="pd-tds" data-tds-grade="VERCEL MHEC 60003" aria-label="Download TDS for VERCEL MHEC 60003"><i class="bi bi-download"></i> Download TDS</button></td></tr>
                 <tr><th scope="row">VERCEL VM 40000 PF</th><td>Premium MHEC with enhanced performance in demanding formulations.</td><td class="pd-grades__dl"><button type="button" class="pd-tds" data-tds-grade="VERCEL VM 40000 PF" aria-label="Download TDS for VERCEL VM 40000 PF"><i class="bi bi-download"></i> Download TDS</button></td></tr>
+              </tbody>
+              <tbody>
+                <tr class="pd-grades__group"><th scope="rowgroup" colspan="3">Economic Grades</th></tr>
                 <tr><th scope="row">VERCEL CE 200T</th><td>Speciality grade for improved clarity and stability.</td><td class="pd-grades__dl"><button type="button" class="pd-tds" data-tds-grade="VERCEL CE 200T" aria-label="Download TDS for VERCEL CE 200T"><i class="bi bi-download"></i> Download TDS</button></td></tr>
+              </tbody>
+              <tbody>
+                <tr class="pd-grades__group"><th scope="rowgroup" colspan="3">Special Purpose Grades</th></tr>
+                <tr><th scope="row">VERCEL TA M19S</th><td>High-performance MHEC for superior workability and water retention.</td><td class="pd-grades__dl"><button type="button" class="pd-tds" data-tds-grade="VERCEL TA M19S" aria-label="Download TDS for VERCEL TA M19S"><i class="bi bi-download"></i> Download TDS</button></td></tr>
+                <tr><th scope="row">VERCEL TA M60K</th><td>Versatile MHEC grade for balanced performance in cementitious systems.</td><td class="pd-grades__dl"><button type="button" class="pd-tds" data-tds-grade="VERCEL TA M60K" aria-label="Download TDS for VERCEL TA M60K"><i class="bi bi-download"></i> Download TDS</button></td></tr>
                 <tr><th scope="row">TS R1004</th><td>Functional grade for enhanced formulation performance.</td><td class="pd-grades__dl"><button type="button" class="pd-tds" data-tds-grade="TS R1004" aria-label="Download TDS for TS R1004"><i class="bi bi-download"></i> Download TDS</button></td></tr>
               </tbody>
             </table>
@@ -246,13 +253,19 @@
                   <label for="tdsGrade" class="form-label">Grade *</label>
                   <select class="form-select" id="tdsGrade" name="grade" required>
                     <option value="">Select a grade</option>
-                    <option>VERCEL TA M19S</option>
-                    <option>VERCEL TA M60K</option>
-                    <option>VERCEL MHEC 0108</option>
-                    <option>VERCEL MHEC 60003</option>
-                    <option>VERCEL VM 40000 PF</option>
-                    <option>VERCEL CE 200T</option>
-                    <option>TS R1004</option>
+                    <optgroup label="General-Purpose Grades">
+                      <option>VERCEL MHEC 0108</option>
+                      <option>VERCEL MHEC 60003</option>
+                      <option>VERCEL VM 40000 PF</option>
+                    </optgroup>
+                    <optgroup label="Economic Grades">
+                      <option>VERCEL CE 200T</option>
+                    </optgroup>
+                    <optgroup label="Special Purpose Grades">
+                      <option>VERCEL TA M19S</option>
+                      <option>VERCEL TA M60K</option>
+                      <option>TS R1004</option>
+                    </optgroup>
                   </select>
                   <div class="invalid-feedback">Please select a grade.</div>
                 </div>
@@ -314,14 +327,14 @@
   </div>
 
   <!-- ============ FOOTER (shared: assets/js/layout.js) ============ -->
-  <script src="assets/js/layout.js?v=20261222v28" data-part="footer"></script>
+  <script src="assets/js/layout.js?v=20261222v29" data-part="footer"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@24.8.2/build/js/intlTelInput.min.js"></script>
-  <script src="assets/js/phone-input.js?v=20261222v28"></script>
-  <script src="assets/js/script.js?v=20261222v28"></script>
-  <script src="assets/js/app-slider.js?v=20261222v28"></script>
-  <script src="assets/js/tds.js?v=20261222v28"></script>
+  <script src="assets/js/phone-input.js?v=20261222v29"></script>
+  <script src="assets/js/script.js?v=20261222v29"></script>
+  <script src="assets/js/app-slider.js?v=20261222v29"></script>
+  <script src="assets/js/tds.js?v=20261222v29"></script>
   <!-- WhatsApp QR code (generated for wa.me/918291915268) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script>

@@ -679,3 +679,6 @@ a.ind-chip { color: inherit; text-decoration: none; }
 .prod-card__link { color: inherit; text-decoration: none; }
 .prod-card__link:hover, .prod-card__link:focus-visible { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
 #products { scroll-margin-top: var(--ww-header-h, 90px); }
+
+/* picture straight on the page: no box, corners or shadow (Dry Mortars) */
+.ind-intro__media.ind-intro__media--plain { border-radius: 0; box-shadow: none; background: none; }

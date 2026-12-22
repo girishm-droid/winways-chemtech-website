@@ -693,15 +693,12 @@ a.ind-chip { color: inherit; text-decoration: none; }
 .app-group__title { margin: 0 0 16px; font-weight: 700; font-size: 32px; line-height: 1.2; color: #233e81; }
 .app-group__pic { display: block; width: 100%; height: auto; }
 .app-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.app-tile { display: flex; flex-direction: column; gap: 12px; text-align: center; }
-.app-tile__img { display: block; overflow: hidden; border-radius: 16px; }
-.app-tile__img img { display: block; width: 100%; height: auto; transition: transform .5s ease; }
+/* photo on top, name in white on a navy bar (same card as on the product pages) */
+.app-tile { display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; background: #1b326c; box-shadow: 0 10px 22px rgba(3, 27, 78, .1); text-align: center; }
+.app-tile__img { display: block; overflow: hidden; }
+.app-tile__img img { display: block; width: 100%; height: auto; aspect-ratio: 1 / .78; object-fit: cover; transition: transform .5s ease; }
 .app-tile:hover .app-tile__img img { transform: scale(1.05); }
-.app-tile__name { font-weight: 700; font-size: 17px; line-height: 1.25; color: #0a83ab; }
-@media (min-width: 768px) {
-  /* names above the first row and below the second row */
-  .app-tiles--two .app-tile:nth-child(-n+4) { flex-direction: column-reverse; justify-content: flex-end; }
-}
+.app-tile__name { position: relative; flex: 1 1 auto; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 8px; background: linear-gradient(180deg, #233e81, #1b326c); font-weight: 700; font-size: 15px; line-height: 1.25; color: #fff; }
 @media (max-width: 991.98px) {
   .ind-applications { padding-block: 48px; }
   .app-group, .app-group--rev { grid-template-columns: minmax(0, 1fr); gap: 24px; }
@@ -710,7 +707,5 @@ a.ind-chip { color: inherit; text-decoration: none; }
   .app-group__pic { max-width: 320px; margin-inline: auto; }
 }
 @media (max-width: 767.98px) {
-  .app-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
-  .app-tile { gap: 8px; }
-  .app-tile__name { font-size: 15px; }
+  .app-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 }

@@ -364,6 +364,18 @@ a.ind-chip { color: inherit; text-decoration: none; }
 .ind-products--names .prod-card__icon { margin-top: 0; }
 /* plain white cards (Dry Mortars) */
 .ind-products--names .prod-card, .ind-products--names .prod-card .prod-card__head { background: #fff; }
+/* round arrow at the right (same as the Industries page); the whole card is the link */
+.ind-products--names .prod-card { position: relative; }
+.ind-products--names .prod-card .prod-card__head.prod-card__head--icon { padding-block: 12px; }
+.ind-products--names .prod-card__head-text { flex: 1 1 auto; }
+.ind-products--names .prod-card__name-row { display: contents; }
+.ind-products--names .prod-card__from { order: 3; }
+.ind-products--names .prod-card__name--logo img { height: 32px; }
+.ind-products--names .prod-card__link::after { content: ""; position: absolute; inset: 0; }
+.ind-products--names .prod-card__link:hover { text-decoration: none; }
+.ind-products--names .prod-card__icon { position: relative; z-index: 1; }
+.prod-card__arrow { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #eeecfa; color: #3f3a96; font-size: 15px; line-height: 1; transition: background .2s ease, color .2s ease, transform .2s ease; }
+.prod-card:hover .prod-card__arrow, .prod-card:focus-within .prod-card__arrow { background: #3f3a96; color: #fff; transform: translateX(3px); }
 .prod-card__list { list-style: none; margin: 0; padding: 0; }
 .prod-card__list li {
   padding: 9px 18px;

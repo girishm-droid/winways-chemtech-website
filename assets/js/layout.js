@@ -113,7 +113,8 @@
   </footer>
   <!-- back to top (shown after scrolling; behaviour in script.js) -->
   <button type="button" class="to-top" id="toTop" aria-label="Back to top" title="Back to top">
-    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4.5M5 11.5l7-7 7 7"/></svg>
+    <svg class="to-top__ring" viewBox="0 0 62 62" fill="none" stroke-width="5" aria-hidden="true"><circle cx="31" cy="31" r="27"/><circle class="to-top__fill" cx="31" cy="31" r="27" pathLength="100"/></svg>
+    <span class="to-top__dot"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4.5M5 11.5l7-7 7 7"/></svg></span>
   </button>
 `;
 

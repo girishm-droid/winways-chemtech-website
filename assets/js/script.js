@@ -205,6 +205,10 @@
       // lift the button above the copyright line so it never covers its links
       var lift = footerEnd ? Math.max(0, window.innerHeight - footerEnd.getBoundingClientRect().top) : 0;
       toTop.style.marginBottom = lift + "px";
+      // the ring fills from 0 to 100% as the page is scrolled
+      var room = document.documentElement.scrollHeight - window.innerHeight;
+      var done = room > 0 ? Math.min(1, Math.max(0, window.scrollY / room)) : 0;
+      toTop.style.setProperty("--scrolled", (done * 100).toFixed(1));
     };
     window.addEventListener("scroll", toggleTop, { passive: true });
     window.addEventListener("resize", toggleTop);

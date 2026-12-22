@@ -494,3 +494,12 @@ button.pd-tds { background: #fff; cursor: pointer; }
 .pd-grades__table thead .pd-grades__dlh { text-align: right; white-space: nowrap; }
 .pd-related__all { margin-top: 28px; text-align: center; }
 #products { scroll-margin-top: var(--ww-header-h, 90px); }
+
+/* ---------- Product page: all dry mortar applications slider ---------- */
+.pd-apps-slider .app-slider__nav { margin: 20px 0 18px; }
+.pd-apps-slider .app-slider__track { --as-gap: 16px; grid-auto-columns: calc((100% - 3 * var(--as-gap)) / 4); }
+.pd-apps-slider .pd-app img { height: auto; }
+.pd-apps-slider .pd-app__text { padding: 12px 14px 14px; text-align: center; }
+@media (max-width: 767.98px) {
+  .pd-apps-slider .app-slider__track { --as-gap: 12px; grid-auto-columns: calc((100% - var(--as-gap)) / 2); }
+}

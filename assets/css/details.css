@@ -507,7 +507,7 @@ button.pd-tds { background: #fff; cursor: pointer; }
 /* ---------- Grades table: group headings (VERCEL) ---------- */
 .pd-grades__table tbody .pd-grades__group th {
   width: auto; padding-block: 11px; background: #e3f1fa; color: var(--ww-navy);
-  font-size: 16px; font-weight: 700; text-align: left; border-left: 4px solid var(--ww-cyan); padding-left: 20px;
+  font-size: 16px; font-weight: 700; text-align: left; box-shadow: inset 4px 0 0 var(--ww-cyan);
 }
 .pd-grades__table tbody:has(.pd-grades__group) tr:nth-child(even) { background: #fff; }
 .pd-grades__table tbody:has(.pd-grades__group) tr:nth-child(odd) { background: #f6f9fd; }

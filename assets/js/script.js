@@ -196,6 +196,25 @@
 
     requestAnimationFrame(frame);
   }
+  /* ---------- Back to top button (markup in layout.js) ---------- */
+  var toTop = document.getElementById("toTop");
+  if (toTop) {
+    var footerEnd = document.querySelector(".footer-bottom");
+    var toggleTop = function () {
+      toTop.classList.toggle("is-visible", window.scrollY > 300);
+      // lift the button above the copyright line so it never covers its links
+      var lift = footerEnd ? Math.max(0, window.innerHeight - footerEnd.getBoundingClientRect().top) : 0;
+      toTop.style.marginBottom = lift + "px";
+    };
+    window.addEventListener("scroll", toggleTop, { passive: true });
+    window.addEventListener("resize", toggleTop);
+    toggleTop();
+    toTop.addEventListener("click", function () {
+      var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+    });
+  }
+
   /* ---------- Scroll reveal ---------- */
   var revealTargets = document.querySelectorAll(
     ".section-head, .industry-card, .sourcing-text, .commit-item, .commit-img, .customers-head, .india-map, .cta-card, [data-reveal]"

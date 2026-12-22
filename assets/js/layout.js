@@ -111,6 +111,10 @@
       </div>
     </div>
   </footer>
+  <!-- back to top (shown after scrolling; behaviour in script.js) -->
+  <button type="button" class="to-top" id="toTop" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4.5M5 11.5l7-7 7 7"/></svg>
+  </button>
 `;
 
   var me = document.currentScript;

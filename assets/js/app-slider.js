@@ -8,7 +8,7 @@
    ========================================================== */
 (function () {
   "use strict";
-  var ROWS = 1;
+  var ROWS = 1; // or data-rows="2" on the slider
   var SPEED = 40; // pixels per second
 
   document.querySelectorAll("[data-app-slider]").forEach(function (root) {
@@ -18,7 +18,7 @@
     var slides = Array.prototype.slice.call(track.children);
     var count = slides.length;
     if (!count) return;
-    var columns = Math.ceil(count / ROWS);
+    var columns = Math.ceil(count / (parseInt(root.getAttribute("data-rows"), 10) || ROWS));
 
     // the list twice, so it can loop without a gap (copies are hidden from screen readers and keyboard)
     slides.forEach(function (s) {

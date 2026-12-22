@@ -362,6 +362,8 @@ a.ind-chip { color: inherit; text-decoration: none; }
 /* name-only cards (Dry Mortars): the tinted head fills the whole card */
 .ind-products--names .prod-card .prod-card__head.prod-card__head--icon { flex: 1; align-items: center; }
 .ind-products--names .prod-card__icon { margin-top: 0; }
+/* plain white cards (Dry Mortars) */
+.ind-products--names .prod-card, .ind-products--names .prod-card .prod-card__head { background: #fff; }
 .prod-card__list { list-style: none; margin: 0; padding: 0; }
 .prod-card__list li {
   padding: 9px 18px;

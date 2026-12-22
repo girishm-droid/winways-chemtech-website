@@ -372,7 +372,7 @@ a.pd-app:hover { color: #fff; }
 
 /* ---------- Product: What VERCEL provides + grades table ---------- */
 .pd-grades { padding: 64px 0 72px; background: linear-gradient(180deg, #f4f9fd 0%, #fff 100%); }
-.pd-grades__intro { max-width: 900px; }
+.pd-grades__intro { max-width: none; }
 .pd-grades__card {
   margin-top: 32px; border-radius: 16px; background: #fff; border: 1px solid var(--ind-line);
   box-shadow: 0 12px 28px rgba(3, 27, 78, .06); overflow: hidden;

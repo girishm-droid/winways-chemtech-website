@@ -374,6 +374,10 @@ a.ind-chip { color: inherit; text-decoration: none; }
 .ind-products--names .prod-card__link::after { content: ""; position: absolute; inset: 0; }
 .ind-products--names .prod-card__link:hover { text-decoration: none; }
 .ind-products--names .prod-card__icon { position: relative; z-index: 1; }
+/* clicks on the arrow must reach the card link (its hover transform lifts it above the link) */
+.ind-products--names .prod-card__arrow { pointer-events: none; }
+/* product type and "from ..." lines share one style on every card */
+.ind-products--names .prod-card__type, .ind-products--names .prod-card__from { font-family: inherit; font-weight: 700; font-size: 13px; line-height: 1.3; letter-spacing: .3px; color: #1aa3cf; }
 .prod-card__arrow { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #eeecfa; color: #3f3a96; font-size: 15px; line-height: 1; transition: background .2s ease, color .2s ease, transform .2s ease; }
 .prod-card:hover .prod-card__arrow, .prod-card:focus-within .prod-card__arrow { background: #3f3a96; color: #fff; transform: translateX(3px); }
 .prod-card__list { list-style: none; margin: 0; padding: 0; }

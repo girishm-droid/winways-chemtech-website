@@ -20,12 +20,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link href="assets/css/style.css?v=20261222v31" rel="stylesheet">
-  <link href="assets/css/forms.css?v=20261222v31" rel="stylesheet">
-  <link href="assets/css/industries.css?v=20261222v31" rel="stylesheet">
+  <link href="assets/css/style.css?v=20261222v33" rel="stylesheet">
+  <link href="assets/css/forms.css?v=20261222v33" rel="stylesheet">
+  <link href="assets/css/industries.css?v=20261222v33" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/intl-tel-input@24.8.2/build/css/intlTelInput.min.css" rel="stylesheet">
-  <link href="assets/css/phone-input.css?v=20261222v31" rel="stylesheet">
-  <link href="assets/css/details.css?v=20261222v31" rel="stylesheet">
+  <link href="assets/css/phone-input.css?v=20261222v33" rel="stylesheet">
+  <link href="assets/css/details.css?v=20261222v33" rel="stylesheet">
 </head>
 <body>
   <!-- ============ PAGE LOADER ============ -->
@@ -38,7 +38,7 @@
   </div>
 
   <!-- ============ HEADER / NAV (shared: assets/js/layout.js) ============ -->
-  <script src="assets/js/layout.js?v=20261222v31" data-part="header"></script>
+  <script src="assets/js/layout.js?v=20261222v33" data-part="header"></script>
 
   <main>
     <!-- ============ BREADCRUMB BANNER ============ -->
@@ -94,16 +94,23 @@
           <h3 class="pd-grades__title">VERTEX Redispersible Polymer Powder Grades</h3>
           <div class="table-responsive">
             <table class="pd-grades__table">
-              <thead><tr><th scope="col">Grade</th><th scope="col">Category</th><th scope="col" class="pd-grades__dlh">Technical Data Sheet</th></tr></thead>
+              <thead><tr><th scope="col">Grade</th><th scope="col" class="pd-grades__dlh">Technical Data Sheet</th></tr></thead>
               <tbody>
-                <tr><th scope="row">VERTEX IN 8181</th><td>General-Purpose</td><td class="pd-grades__dl"><button type="button" class="pd-tds" data-tds-grade="VERTEX IN 8181" aria-label="Download TDS for VERTEX IN 8181"><i class="bi bi-download"></i> Download TDS</button></td></tr>
-                <tr><th scope="row">VERTEX IN 4545</th><td>General-Purpose</td><td class="pd-grades__dl"><button type="button" class="pd-tds" data-tds-grade="VERTEX IN 4545" aria-label="Download TDS for VERTEX IN 4545"><i class="bi bi-download"></i> Download TDS</button></td></tr>
-                <tr><th scope="row">VERTEX IN 7272</th><td>General-Purpose</td><td class="pd-grades__dl"><button type="button" class="pd-tds" data-tds-grade="VERTEX IN 7272" aria-label="Download TDS for VERTEX IN 7272"><i class="bi bi-download"></i> Download TDS</button></td></tr>
-                <tr><th scope="row">VERTEX IN 900</th><td>Economic</td><td class="pd-grades__dl"><button type="button" class="pd-tds" data-tds-grade="VERTEX IN 900" aria-label="Download TDS for VERTEX IN 900"><i class="bi bi-download"></i> Download TDS</button></td></tr>
-                <tr><th scope="row">ECOTEX GP 1305</th><td>Economic</td><td class="pd-grades__dl"><button type="button" class="pd-tds" data-tds-grade="ECOTEX GP 1305" aria-label="Download TDS for ECOTEX GP 1305"><i class="bi bi-download"></i> Download TDS</button></td></tr>
-                <tr><th scope="row">ECOTEX GP 2601</th><td>Economic</td><td class="pd-grades__dl"><button type="button" class="pd-tds" data-tds-grade="ECOTEX GP 2601" aria-label="Download TDS for ECOTEX GP 2601"><i class="bi bi-download"></i> Download TDS</button></td></tr>
-                <tr><th scope="row">VERTEX FX 6300</th><td>Special-Purpose</td><td class="pd-grades__dl"><button type="button" class="pd-tds" data-tds-grade="VERTEX FX 6300" aria-label="Download TDS for VERTEX FX 6300"><i class="bi bi-download"></i> Download TDS</button></td></tr>
-                <tr><th scope="row">VERTEX SH 7020</th><td>Special-Purpose</td><td class="pd-grades__dl"><button type="button" class="pd-tds" data-tds-grade="VERTEX SH 7020" aria-label="Download TDS for VERTEX SH 7020"><i class="bi bi-download"></i> Download TDS</button></td></tr>
+                <tr class="pd-grades__group"><th scope="rowgroup" colspan="2">General-Purpose Grades</th></tr>
+                <tr><th scope="row">VERTEX IN 8181</th><td class="pd-grades__dl"><button type="button" class="pd-tds" data-tds-grade="VERTEX IN 8181" aria-label="Download TDS for VERTEX IN 8181"><i class="bi bi-download"></i> Download TDS</button></td></tr>
+                <tr><th scope="row">VERTEX IN 4545</th><td class="pd-grades__dl"><button type="button" class="pd-tds" data-tds-grade="VERTEX IN 4545" aria-label="Download TDS for VERTEX IN 4545"><i class="bi bi-download"></i> Download TDS</button></td></tr>
+                <tr><th scope="row">VERTEX IN 7272</th><td class="pd-grades__dl"><button type="button" class="pd-tds" data-tds-grade="VERTEX IN 7272" aria-label="Download TDS for VERTEX IN 7272"><i class="bi bi-download"></i> Download TDS</button></td></tr>
+              </tbody>
+              <tbody>
+                <tr class="pd-grades__group"><th scope="rowgroup" colspan="2">Economic Grades</th></tr>
+                <tr><th scope="row">VERTEX IN 900</th><td class="pd-grades__dl"><button type="button" class="pd-tds" data-tds-grade="VERTEX IN 900" aria-label="Download TDS for VERTEX IN 900"><i class="bi bi-download"></i> Download TDS</button></td></tr>
+                <tr><th scope="row">ECOTEX GP 1305</th><td class="pd-grades__dl"><button type="button" class="pd-tds" data-tds-grade="ECOTEX GP 1305" aria-label="Download TDS for ECOTEX GP 1305"><i class="bi bi-download"></i> Download TDS</button></td></tr>
+                <tr><th scope="row">ECOTEX GP 2601</th><td class="pd-grades__dl"><button type="button" class="pd-tds" data-tds-grade="ECOTEX GP 2601" aria-label="Download TDS for ECOTEX GP 2601"><i class="bi bi-download"></i> Download TDS</button></td></tr>
+              </tbody>
+              <tbody>
+                <tr class="pd-grades__group"><th scope="rowgroup" colspan="2">Special Purpose Grades</th></tr>
+                <tr><th scope="row">VERTEX FX 6300</th><td class="pd-grades__dl"><button type="button" class="pd-tds" data-tds-grade="VERTEX FX 6300" aria-label="Download TDS for VERTEX FX 6300"><i class="bi bi-download"></i> Download TDS</button></td></tr>
+                <tr><th scope="row">VERTEX SH 7020</th><td class="pd-grades__dl"><button type="button" class="pd-tds" data-tds-grade="VERTEX SH 7020" aria-label="Download TDS for VERTEX SH 7020"><i class="bi bi-download"></i> Download TDS</button></td></tr>
               </tbody>
             </table>
           </div>
@@ -245,14 +252,20 @@
                   <label for="tdsGrade" class="form-label">Grade *</label>
                   <select class="form-select" id="tdsGrade" name="grade" required>
                     <option value="">Select a grade</option>
-                    <option>VERTEX IN 8181</option>
-                    <option>VERTEX IN 4545</option>
-                    <option>VERTEX IN 7272</option>
-                    <option>VERTEX IN 900</option>
-                    <option>ECOTEX GP 1305</option>
-                    <option>ECOTEX GP 2601</option>
-                    <option>VERTEX FX 6300</option>
-                    <option>VERTEX SH 7020</option>
+                    <optgroup label="General-Purpose Grades">
+                      <option>VERTEX IN 8181</option>
+                      <option>VERTEX IN 4545</option>
+                      <option>VERTEX IN 7272</option>
+                    </optgroup>
+                    <optgroup label="Economic Grades">
+                      <option>VERTEX IN 900</option>
+                      <option>ECOTEX GP 1305</option>
+                      <option>ECOTEX GP 2601</option>
+                    </optgroup>
+                    <optgroup label="Special Purpose Grades">
+                      <option>VERTEX FX 6300</option>
+                      <option>VERTEX SH 7020</option>
+                    </optgroup>
                   </select>
                   <div class="invalid-feedback">Please select a grade.</div>
                 </div>
@@ -314,14 +327,14 @@
   </div>
 
   <!-- ============ FOOTER (shared: assets/js/layout.js) ============ -->
-  <script src="assets/js/layout.js?v=20261222v31" data-part="footer"></script>
+  <script src="assets/js/layout.js?v=20261222v33" data-part="footer"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@24.8.2/build/js/intlTelInput.min.js"></script>
-  <script src="assets/js/phone-input.js?v=20261222v31"></script>
-  <script src="assets/js/script.js?v=20261222v31"></script>
-  <script src="assets/js/app-slider.js?v=20261222v31"></script>
-  <script src="assets/js/tds.js?v=20261222v31"></script>
+  <script src="assets/js/phone-input.js?v=20261222v33"></script>
+  <script src="assets/js/script.js?v=20261222v33"></script>
+  <script src="assets/js/app-slider.js?v=20261222v33"></script>
+  <script src="assets/js/tds.js?v=20261222v33"></script>
   <!-- WhatsApp QR code (generated for wa.me/918291915268) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script>

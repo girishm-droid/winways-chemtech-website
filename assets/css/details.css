@@ -511,3 +511,9 @@ button.pd-tds { background: #fff; cursor: pointer; }
 }
 .pd-grades__table tbody:has(.pd-grades__group) tr:nth-child(even) { background: #fff; }
 .pd-grades__table tbody:has(.pd-grades__group) tr:nth-child(odd) { background: #f6f9fd; }
+
+/* two-column grade tables fit a phone screen, so the TDS button is visible without scrolling */
+@media (max-width: 767.98px) {
+  .pd-grades__table:not(:has(thead th:nth-child(3))) { min-width: 0; }
+  .pd-grades__table:not(:has(thead th:nth-child(3))) :is(tbody th, thead .pd-grades__dlh) { white-space: normal; }
+}

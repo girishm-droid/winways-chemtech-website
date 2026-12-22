@@ -671,3 +671,7 @@ a.ind-chip { color: inherit; text-decoration: none; }
 /* centred icon + name */
 .ind-apps--text .pd-app { align-items: center; justify-content: center; text-align: center; }
 .ind-apps--text .pd-app__text { align-items: center; justify-content: center; text-align: center; width: 100%; }
+
+/* Product name linking to its details page */
+.prod-card__link { color: inherit; text-decoration: none; }
+.prod-card__link:hover, .prod-card__link:focus-visible { color: inherit; text-decoration: underline; text-underline-offset: 4px; }

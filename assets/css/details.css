@@ -476,3 +476,7 @@ button.pd-tds { background: #fff; cursor: pointer; }
 /* Keep Applications + Grades on the same line across cards: fixed property-list area, spare space at the card bottom */
 .ap-add .ap-add__list { flex: 0 0 auto; min-height: 162px; }
 @media (min-width: 992px) { .ap-add .ap-add__head { min-height: 144px; } }
+
+
+/* Product hero: 40px below the breadcrumb band (Figma) */
+@media (min-width: 992px) { .pd-hero { padding-top: 40px; } .pd-hero .row { --bs-gutter-y: 0; } }

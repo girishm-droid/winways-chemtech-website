@@ -480,3 +480,17 @@ button.pd-tds { background: #fff; cursor: pointer; }
 
 /* Product hero: 40px below the breadcrumb band (Figma) */
 @media (min-width: 992px) { .pd-hero { padding-top: 40px; } .pd-hero .row { --bs-gutter-y: 0; } }
+
+/* Product pages: photo hero, VERTEX bag over photo, table heading, All Products button */
+.pd-media--photo { background: #fff; border: 1px solid var(--ind-line); }
+.pd-media--photo::before { display: none; }
+.pd-media--photo img { position: relative; width: 100%; height: 100%; object-fit: cover; display: block; }
+.pd-media--vertex:has(.pd-bag) { background: linear-gradient(90deg, #fff 45%, #eaf4fc 80%); border: 1px solid var(--ind-line); }
+.pd-media--vertex:has(.pd-bag)::before {
+  inset: 0 24% 0 0; background: url("../img/products/vertex-film.jpg") 0 50% / cover no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent 100%); mask-image: linear-gradient(90deg, #000 70%, transparent 100%);
+}
+.pd-media--vertex .pd-bag { left: 79%; top: 11%; height: 78%; }
+.pd-grades__table thead .pd-grades__dlh { text-align: right; white-space: nowrap; }
+.pd-related__all { margin-top: 28px; text-align: center; }
+#products { scroll-margin-top: var(--ww-header-h, 90px); }

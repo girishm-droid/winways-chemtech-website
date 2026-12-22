@@ -359,6 +359,9 @@ a.ind-chip { color: inherit; text-decoration: none; }
   color: var(--accent);
   margin: 0;
 }
+/* name-only cards (Dry Mortars): the tinted head fills the whole card */
+.ind-products--names .prod-card .prod-card__head.prod-card__head--icon { flex: 1; align-items: center; }
+.ind-products--names .prod-card__icon { margin-top: 0; }
 .prod-card__list { list-style: none; margin: 0; padding: 0; }
 .prod-card__list li {
   padding: 9px 18px;
@@ -676,7 +679,3 @@ a.ind-chip { color: inherit; text-decoration: none; }
 .prod-card__link { color: inherit; text-decoration: none; }
 .prod-card__link:hover, .prod-card__link:focus-visible { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
 #products { scroll-margin-top: var(--ww-header-h, 90px); }
-
-/* ---------- Product card: grade group headings (VERCEL) ---------- */
-.prod-card__group { margin: 0; padding: 8px 18px; background: #e3f1fa; box-shadow: inset 3px 0 0 var(--ww-cyan); font-size: 13px; font-weight: 700; line-height: 1.3; color: var(--ww-navy); }
-.prod-card__list:has(+ .prod-card__group) li:last-child { margin-bottom: 0; }

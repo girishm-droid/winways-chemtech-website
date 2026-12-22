@@ -2,6 +2,8 @@
    Winways Chemtech – "Download TDS" lightbox with mobile OTP
    ----------------------------------------------------------
    Any element with data-tds-grade="<grade>" opens #tdsModal.
+   Buttons are switched off with the "disabled" attribute until their PDF is
+   ready: remove "disabled" from a button in the product page to turn it on.
    Step 1  Name, mobile (flag + code), email, picture code  -> Send OTP
    Step 2  6-digit OTP sent to the mobile                   -> Verify & Download
    Step 3  Download starts (or "we will email it")

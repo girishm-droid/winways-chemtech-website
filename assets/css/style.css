@@ -1028,6 +1028,8 @@ main :is(.industries,.commitments,.customers,.cta-section,.ab-intro,.ab-team,.ab
 /* BANNER GAP 32: content starts close under the breadcrumb banner */
 .page-banner + section { padding-top: 32px !important; }
 .ind-intro__row { align-items: flex-start !important; }
+/* industry pages: text in the vertical middle beside the picture */
+@media (min-width: 992px) { .ind-intro__row { align-items: center !important; } }
 @media (max-width: 767.98px) { .page-banner + section { padding-top: 24px !important; } }
 
 /* ---------- UNIFORM SECTION SPACING 40 (overrides the blocks above) ---------- */

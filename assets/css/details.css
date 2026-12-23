@@ -528,15 +528,6 @@ button.pd-tds:disabled, button.pd-tds:disabled:hover { background: #f3f5f8; bord
   .pd-grades__table:not(:has(thead th:nth-child(3))) :is(tbody th, thead .pd-grades__dlh) { white-space: normal; }
 }
 
-/* ---------- Paints product pages: one wide application card, two fact boxes ---------- */
-.app-tiles.app-tiles--one { grid-template-columns: minmax(0, 1fr); }
-.app-tiles--one .app-tile { min-height: 200px; }
-.app-tiles--one .app-tile__img { flex-basis: 52%; }
-.app-tiles--one .app-tile__name { padding-left: 24px; font-size: 24px; }
+/* ---------- Paints product pages: two fact boxes ---------- */
 .pd-specs.pd-specs--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .pd-specs.pd-specs--two > :last-child { grid-column: auto; }
-@media (max-width: 575.98px) {
-  .app-tiles--one .app-tile { min-height: 130px; }
-  .app-tiles--one .app-tile__img { flex-basis: 46%; }
-  .app-tiles--one .app-tile__name { padding-left: 14px; font-size: 18px; }
-}

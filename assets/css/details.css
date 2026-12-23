@@ -377,7 +377,14 @@ a.pd-app:hover { color: #fff; }
   margin-top: 32px; border-radius: 16px; background: #fff; border: 1px solid var(--ind-line);
   box-shadow: 0 12px 28px rgba(3, 27, 78, .06); overflow: hidden;
 }
-.pd-grades__title { margin: 0; padding: 20px 24px 16px; font-weight: 700; font-size: 22px; color: var(--ww-navy); }
+.pd-grades__title {
+  display: flex; align-items: center; gap: 14px; margin: 0; padding: 14px 24px;
+  font-weight: 700; font-size: 22px; line-height: 1.25; color: var(--ww-navy);
+}
+.pd-grades__title::before {
+  content: ""; flex: none; width: 44px; height: 44px; border-radius: 12px;
+  background: var(--ww-navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 15h9'/%3E%3C/svg%3E") center / 24px no-repeat;
+}
 .pd-grades__table { width: 100%; min-width: 620px; border-collapse: collapse; }
 .pd-grades__table thead th {
   padding: 14px 24px; background: var(--ww-navy); color: #fff; font-weight: 600; font-size: 15px; text-align: left;
@@ -395,7 +402,8 @@ a.pd-app:hover { color: #fff; }
 .pd-tds:hover, .pd-tds:focus-visible { background: var(--ww-navy); color: #fff; }
 @media (max-width: 575.98px) {
   .pd-grades { padding-top: 44px; padding-bottom: 48px; }
-  .pd-grades__title { font-size: 19px; padding: 16px 16px 12px; }
+  .pd-grades__title { gap: 12px; font-size: 19px; padding: 12px 16px; }
+  .pd-grades__title::before { width: 40px; height: 40px; border-radius: 10px; background-size: 22px; }
   .pd-grades__table thead th, .pd-grades__table tbody th, .pd-grades__table tbody td { padding: 12px 16px; }
 }
 /* ---------- TDS download lightbox ---------- */

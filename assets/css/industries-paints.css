@@ -20,3 +20,8 @@
 
 /* group title on one line above the picture */
 .app-group .app-group__title--line { width: auto; white-space: nowrap; }
+
+/* applications: three cards in a row on desktop */
+@media (min-width: 992px) {
+  .app-tiles--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

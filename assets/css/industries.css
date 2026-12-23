@@ -762,3 +762,9 @@ a.ind-chip { color: inherit; text-decoration: none; }
 .pcard__list--brands .pcard__origin { grid-column: 2; font-weight: 700; font-size: 12.5px; letter-spacing: .3px; color: #1aa3cf; }
 /* two cards stacked beside one taller card */
 .ind-prods > .pcard-stack { flex-direction: column; gap: var(--bs-gutter-y); }
+
+/* industry pictures: square on the side that meets the title box */
+.brand-head--left .brand-head__img { border-radius: 22px 0 0 22px; }
+@media (max-width: 767.98px) {
+  .brand-head--left .brand-head__img { border-radius: 22px 22px 0 0; }
+}

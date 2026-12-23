@@ -383,7 +383,7 @@ a.pd-app:hover { color: #fff; }
   padding: 14px 24px; background: var(--ww-navy); color: #fff; font-weight: 600; font-size: 15px; text-align: left;
 }
 .pd-grades__table tbody th, .pd-grades__table tbody td { padding: 14px 24px; border-top: 1px solid var(--ind-line); vertical-align: middle; }
-.pd-grades__table tbody tr:nth-child(even) { background: #f6f9fd; }
+.pd-grades__table tbody tr:nth-child(odd) { background: #f6f9fd; }
 .pd-grades__table tbody th { width: 28%; font-weight: 700; font-size: 16px; color: var(--ww-navy); white-space: nowrap; }
 .pd-grades__table tbody td { font-size: 15px; line-height: 1.5; color: var(--ind-body); }
 .pd-grades__dl { width: 1%; white-space: nowrap; text-align: right; }
@@ -509,8 +509,10 @@ button.pd-tds:disabled, button.pd-tds:disabled:hover { background: #f3f5f8; bord
   width: auto; padding-block: 11px; background: #e3f1fa; color: var(--ww-navy);
   font-size: 16px; font-weight: 700; text-align: left; box-shadow: inset 4px 0 0 var(--ww-cyan);
 }
-.pd-grades__table tbody:has(.pd-grades__group) tr:nth-child(even) { background: #fff; }
-.pd-grades__table tbody:has(.pd-grades__group) tr:nth-child(odd) { background: #f6f9fd; }
+/* the first grade under every group heading is tinted, the next one white, and so on */
+.pd-grades__table tbody:has(.pd-grades__group) tr { background: #fff; }
+.pd-grades__table tbody .pd-grades__group + tr:not(.pd-grades__group),
+.pd-grades__table tbody .pd-grades__group + tr:not(.pd-grades__group) + tr:not(.pd-grades__group) + tr:not(.pd-grades__group) { background: #f6f9fd; }
 
 /* two-column grade tables fit a phone screen, so the TDS button is visible without scrolling */
 @media (max-width: 767.98px) {

@@ -17,3 +17,6 @@
   .ind-x-group + .ind-x-group { margin-top: 28px; }
   .ind-x-group__title { margin-bottom: 14px; }
 }
+
+/* group title on one line above the picture */
+.app-group .app-group__title--line { width: auto; white-space: nowrap; }

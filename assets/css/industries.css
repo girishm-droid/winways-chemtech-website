@@ -707,8 +707,11 @@ a.ind-chip { color: inherit; text-decoration: none; }
 .app-group { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); gap: 48px; align-items: center; }
 .app-group + .app-group { margin-top: 56px; }
 .app-group--rev { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); }
-.app-group--rev .app-group__intro { order: 2; text-align: center; }
-.app-group__title { margin: 0 0 16px; font-weight: 700; font-size: 32px; line-height: 1.2; color: #233e81; }
+/* the title sits over the empty top left corner of the picture and scales with it */
+.app-group__intro { position: relative; container-type: inline-size; }
+.app-group--rev .app-group__intro { order: 2; }
+.app-group__title { position: absolute; z-index: 1; top: 8%; left: 1.5%; margin: 0; font-weight: 700; font-size: 28px; font-size: min(32px, 9.3cqw); line-height: 1.25; color: #233e81; }
+.app-group--rev .app-group__title { left: 3%; width: 60%; }
 .app-group__pic { display: block; width: 100%; height: auto; }
 /* application card, the same on the Dry Mortars page and every product page: slanted photo and name */
 .app-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -720,9 +723,7 @@ a.ind-chip { color: inherit; text-decoration: none; }
 @media (max-width: 991.98px) {
   .ind-applications { padding-block: 48px; }
   .app-group, .app-group--rev { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .app-group__intro, .app-group--rev .app-group__intro { order: 0; text-align: center; }
-  .app-group__title { font-size: 28px; }
-  .app-group__pic { max-width: 320px; margin-inline: auto; }
+  .app-group__intro, .app-group--rev .app-group__intro { order: 0; width: 100%; max-width: 344px; margin-inline: auto; }
 }
 @media (max-width: 575.98px) {
   .app-tiles { grid-template-columns: minmax(0, 1fr); gap: 12px; }

@@ -531,3 +531,14 @@ button.pd-tds:disabled, button.pd-tds:disabled:hover { background: #f3f5f8; bord
 /* ---------- Paints product pages: two fact boxes ---------- */
 .pd-specs.pd-specs--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .pd-specs.pd-specs--two > :last-child { grid-column: auto; }
+
+/* phones and tablets: Key Benefits sits under the WhatsApp box, so leave clear space between them */
+@media (max-width: 991.98px) {
+  .pd-body .pd-benefits-full { margin-top: 48px; }
+}
+
+/* grade table title: when it wraps, the icon stays level with the first line (1lh = one line of the title) */
+@media (max-width: 575.98px) {
+  .pd-grades__title { align-items: flex-start; }
+  .pd-grades__title::before { margin-top: calc((1lh - 21px) / 2 - 1px); }
+}

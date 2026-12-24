@@ -1080,3 +1080,8 @@ html body .sp-hero__eyebrow { padding-bottom: 0; margin-bottom: 34px; }
 @media (max-width: 575.98px) { .to-top { right: 16px; bottom: 18px; width: 54px; height: 54px; } .to-top__dot { width: 38px; height: 38px; } }
 @media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
 @media print { .to-top { display: none; } }
+
+/* phones: no breadcrumb strip, the page starts right under the header */
+@media (max-width: 767.98px) {
+  .page-banner, .apply-banner { display: none; }
+}

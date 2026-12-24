@@ -555,3 +555,17 @@ button.pd-tds:disabled, button.pd-tds:disabled:hover { background: #f3f5f8; bord
   .pd-brands li { grid-template-columns: 1fr; row-gap: 5px; text-align: left; }
   .pd-brands__type { padding-left: 29px; }
 }
+
+/* Personal Care product pages: brown brand names, and compact application tiles with an icon */
+.pd-brands--care li { grid-template-columns: 200px minmax(0, 1fr); }
+.pd-brands--care .pd-brands__name { color: #3b1a08; }
+.pd-brands__type small { display: block; margin-top: 2px; font-weight: 400; font-size: 14px; color: var(--ind-body); }
+@media (max-width: 575.98px) { .pd-brands--care li { grid-template-columns: 1fr; } }
+.app-tile--icon .app-tile__img { flex: 0 0 74px; display: grid; place-items: center; padding-right: 14px; background: #e3f1fa; color: #1797c2; font-size: 24px; clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 100%, 0 100%); }
+.app-tile--icon .app-tile__name { padding: 10px 12px 10px 6px; font-size: 16px; }
+.app-tiles--compact .app-tile { min-height: 72px; }
+@media (min-width: 768px) { .app-tiles--compact { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
+/* tinted row: every other product inside a group */
+.pd-grades__table tbody tr.is-tint { background: #f6f9fd; }
+@media (min-width: 992px) { .pd-body:has(.app-tiles--compact) .pd-benefits-full { margin-top: 44px; } }
+@media (min-width: 1200px) { .pd-brands--care + .pd-actions { gap: 10px; } .pd-brands--care + .pd-actions > a { padding-inline: 15px; } }

@@ -56,3 +56,9 @@
   .ind-x-group + .ind-x-group { margin-top: 28px; }
   .ind-x-group__title { margin-bottom: 14px; }
 }
+
+/* group headings open the product page */
+.ind-x-group__title a { display: inline-flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; }
+.ind-x-group__title i { color: var(--ww-cyan, #1aa3cf); transition: transform .2s ease; }
+.ind-x-group__title a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ind-x-group__title a:hover i { transform: translateX(3px); }

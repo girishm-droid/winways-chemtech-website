@@ -641,7 +641,7 @@ a.ind-chip { color: inherit; text-decoration: none; }
 .ind-prods .pcard__name{grid-area:name;margin:0}
 .ind-prods .pcard__from{grid-area:from;margin:0 0 0 4px;align-self:center}
 .ind-prods .pcard__desc{grid-area:desc;margin:4px 0 0}
-.ind-prods:not(.brand-block--paints .ind-prods) .pcard:hover .pcard__name{color:var(--ww-cyan,#1aa3cf)}
+.ind-prods:not(.brand-block--paints .ind-prods, .brand-block--care .ind-prods) .pcard:hover .pcard__name{color:var(--ww-cyan,#1aa3cf)}
 .ind-prods{--bs-gutter-y:2rem}
 .ind-prods .pcard{grid-template-columns:auto 1fr;grid-template-areas:"icon name" ". desc" ". from";row-gap:0}
 .ind-prods .pcard__from{margin:6px 0 0}

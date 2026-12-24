@@ -542,3 +542,16 @@ button.pd-tds:disabled, button.pd-tds:disabled:hover { background: #f3f5f8; bord
   .pd-grades__title { align-items: flex-start; }
   .pd-grades__title::before { margin-top: calc((1lh - 21px) / 2 - 1px); }
 }
+
+/* Thickeners page: brand names with their chemical type, one row per brand */
+.pd-brands { margin: 20px 0 0; padding: 0; list-style: none; border: 1px solid var(--ind-line); border-radius: 12px; overflow: hidden; }
+.pd-brands li { display: grid; grid-template-columns: 165px minmax(0, 1fr); align-items: center; padding: 12px 16px; }
+.pd-brands li:nth-child(odd) { background: #f6f9fd; }
+.pd-brands li + li { border-top: 1px solid var(--ind-line); }
+.pd-brands__name { display: flex; align-items: center; gap: 7px; font-weight: 600; font-size: 21px; line-height: 1.1; letter-spacing: 2px; color: #4b8a1c; }
+.pd-brands__name img { flex: none; width: 22px; height: 22px; object-fit: contain; }
+.pd-brands__type { font-weight: 600; font-size: 15px; line-height: 1.35; color: var(--ww-ink); }
+@media (max-width: 575.98px) {
+  .pd-brands li { grid-template-columns: 1fr; row-gap: 5px; text-align: left; }
+  .pd-brands__type { padding-left: 29px; }
+}

@@ -63,6 +63,6 @@
 .ind-x-group__title a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .ind-x-group__title a:hover i { transform: translateX(3px); }
 
-/* Applications: these pictures fill their corners, so the group title sits above the picture */
-.app-group--care .app-group__title, .app-group--rev.app-group--care .app-group__title { position: static; width: auto; margin-bottom: 14px; text-align: center; }
+/* Applications: seven tiles, four in a row on wide screens */
+@media (min-width: 1200px) { .app-tiles--four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 #applications { scroll-margin-top: var(--ww-header-h, 90px); }   /* lands below the fixed header */

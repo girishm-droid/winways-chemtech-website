@@ -63,8 +63,6 @@
 .ind-x-group__title a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .ind-x-group__title a:hover i { transform: translateX(3px); }
 
-/* application tiles with an icon */
-.app-tile--icon .app-tile__img { flex: 0 0 84px; display: grid; place-items: center; padding-right: 14px; background: #e3f1fa; color: #1797c2; font-size: 26px; clip-path: polygon(0 0, 100% 0, calc(100% - 20px) 100%, 0 100%); }
-.app-tile--icon .app-tile__name { padding: 10px 12px 10px 8px; }
-@media (min-width: 992px) { .app-tiles--four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Applications: these pictures fill their corners, so the group title sits above the picture */
+.app-group--care .app-group__title, .app-group--rev.app-group--care .app-group__title { position: static; width: auto; margin-bottom: 14px; text-align: center; }
 #applications { scroll-margin-top: var(--ww-header-h, 90px); }   /* lands below the fixed header */

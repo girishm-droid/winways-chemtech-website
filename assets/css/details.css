@@ -569,3 +569,7 @@ button.pd-tds:disabled, button.pd-tds:disabled:hover { background: #f3f5f8; bord
 .pd-grades__table tbody tr.is-tint { background: #f6f9fd; }
 @media (min-width: 992px) { .pd-body:has(.app-tiles--compact) .pd-benefits-full { margin-top: 44px; } }
 @media (min-width: 1200px) { .pd-brands--care + .pd-actions { gap: 10px; } .pd-brands--care + .pd-actions > a { padding-inline: 15px; } }
+
+/* grades under a group heading start 15px further in than the heading (24px + 15px, phones 16px + 15px) */
+.pd-grades__table tbody .pd-grades__group ~ tr:not(.pd-grades__group) > th { padding-left: 39px; }
+@media (max-width: 575.98px) { .pd-grades__table tbody .pd-grades__group ~ tr:not(.pd-grades__group) > th { padding-left: 31px; } }

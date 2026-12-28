@@ -18,16 +18,20 @@
     var slides = Array.prototype.slice.call(track.children);
     var count = slides.length;
     if (!count) return;
-    var columns = Math.ceil(count / (parseInt(root.getAttribute("data-rows"), 10) || ROWS));
+    var rows = parseInt(root.getAttribute("data-rows"), 10) || ROWS;
+    // when the last column would be half empty, run the list once per row before looping, so every column is full
+    var runs = count % rows ? rows : 1;
+    var columns = count * runs / rows;
 
-    // the list twice, so it can loop without a gap (copies are hidden from screen readers and keyboard)
-    slides.forEach(function (s) {
+    // every run twice, so it can loop without a gap (copies are hidden from screen readers and keyboard)
+    function addCopy(s) {
       var c = s.cloneNode(true);
       c.setAttribute("aria-hidden", "true");
       c.querySelectorAll("a, button").forEach(function (a) { a.setAttribute("tabindex", "-1"); });
       c.querySelectorAll("img").forEach(function (im) { im.alt = ""; });
       track.appendChild(c);
-    });
+    }
+    for (var n = 1; n < runs * 2; n++) slides.forEach(addCopy);
 
     var offset = 0, nudge = 0, paused = false, last = null;
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

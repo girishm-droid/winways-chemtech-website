@@ -126,17 +126,25 @@
             <div class="pd-block" data-reveal>
               <h2 class="ind-section-title">Applications</h2>
               <span class="ind-rule"></span>
-              <ul class="app-tiles app-tiles--compact">
-                <li class="app-tile app-tile--icon"><span class="app-tile__img" aria-hidden="true"><i class="bi bi-sun"></i></span><span class="app-tile__name">Sunscreens</span></li>
-                <li class="app-tile app-tile--icon"><span class="app-tile__img" aria-hidden="true"><i class="bi bi-brightness-high"></i></span><span class="app-tile__name">Day Creams with SPF</span></li>
-                <li class="app-tile app-tile--icon"><span class="app-tile__img" aria-hidden="true"><i class="bi bi-stars"></i></span><span class="app-tile__name">Anti-Ageing Creams</span></li>
-                <li class="app-tile app-tile--icon"><span class="app-tile__img" aria-hidden="true"><i class="bi bi-droplet-half"></i></span><span class="app-tile__name">Anti-Dandruff Shampoos</span></li>
-                <li class="app-tile app-tile--icon"><span class="app-tile__img" aria-hidden="true"><i class="bi bi-layers-half"></i></span><span class="app-tile__name">2-in-1 Shampoos &amp; Conditioners</span></li>
-                <li class="app-tile app-tile--icon"><span class="app-tile__img" aria-hidden="true"><i class="bi bi-moisture"></i></span><span class="app-tile__name">Hair Masks</span></li>
-                <li class="app-tile app-tile--icon"><span class="app-tile__img" aria-hidden="true"><i class="bi bi-water"></i></span><span class="app-tile__name">Deep Conditioners</span></li>
-                <li class="app-tile app-tile--icon"><span class="app-tile__img" aria-hidden="true"><i class="bi bi-eyedropper"></i></span><span class="app-tile__name">Scalp Treatment Serums</span></li>
-                <li class="app-tile app-tile--icon"><span class="app-tile__img" aria-hidden="true"><i class="bi bi-droplet"></i></span><span class="app-tile__name">Leave-on Tonics</span></li>
-              </ul>
+              <div class="app-slider pd-apps-slider" data-app-slider data-rows="2" role="group" aria-label="Functional additive applications">
+                <div class="app-slider__nav">
+                  <button type="button" class="lc-btn lc-prev as-prev" aria-label="Previous applications"><img src="assets/img/arrow-left.svg" alt="" width="16" height="16"></button>
+                  <button type="button" class="lc-btn lc-next as-next" aria-label="Next applications"><img src="assets/img/arrow-right.svg" alt="" width="16" height="16"></button>
+                </div>
+                <div class="app-slider__viewport">
+                  <div class="app-slider__track">
+                    <div class="app-slide"><div class="app-tile"><span class="app-tile__img"><img src="assets/img/products/pcare-sunscreen.jpg" alt="Sunscreen tube on sand with sunglasses" width="480" height="346"></span><span class="app-tile__name">Sunscreens</span></div></div>
+                    <div class="app-slide"><div class="app-tile"><span class="app-tile__img"><img src="assets/img/products/pcare-daycream.jpg" alt="Day cream jar in sunlight" width="480" height="346"></span><span class="app-tile__name">Day Creams with SPF</span></div></div>
+                    <div class="app-slide"><div class="app-tile"><span class="app-tile__img"><img src="assets/img/products/pcare-antiageing.jpg" alt="Smiling older woman applying face cream" width="480" height="346"></span><span class="app-tile__name">Anti-Ageing Creams</span></div></div>
+                    <div class="app-slide"><div class="app-tile"><span class="app-tile__img"><img src="assets/img/products/pcare-hair.jpg" alt="Person washing hair with shampoo foam" width="480" height="346"></span><span class="app-tile__name">Anti-Dandruff Shampoos</span></div></div>
+                    <div class="app-slide"><div class="app-tile"><span class="app-tile__img"><img src="assets/img/products/pcare-twobottles.jpg" alt="Shampoo and conditioner bottles side by side" width="480" height="346"></span><span class="app-tile__name">2-in-1 Shampoos &amp; Conditioners</span></div></div>
+                    <div class="app-slide"><div class="app-tile"><span class="app-tile__img"><img src="assets/img/products/pcare-hairmask.jpg" alt="Bowl of thick hair mask with a brush" width="480" height="346"></span><span class="app-tile__name">Hair Masks</span></div></div>
+                    <div class="app-slide"><div class="app-tile"><span class="app-tile__img"><img src="assets/img/products/pcare-conditioner.jpg" alt="Creamy conditioner in a hand" width="480" height="346"></span><span class="app-tile__name">Deep Conditioners</span></div></div>
+                    <div class="app-slide"><div class="app-tile"><span class="app-tile__img"><img src="assets/img/products/pcare-scalpserum.jpg" alt="Dropper applying serum to a hair parting" width="480" height="346"></span><span class="app-tile__name">Scalp Treatment Serums</span></div></div>
+                    <div class="app-slide"><div class="app-tile"><span class="app-tile__img"><img src="assets/img/products/pcare-tonic.jpg" alt="Hair tonic spray bottle beside a comb" width="480" height="346"></span><span class="app-tile__name">Leave-on Tonics</span></div></div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -316,6 +324,7 @@
   <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@24.8.2/build/js/intlTelInput.min.js"></script>
   <script src="assets/js/phone-input.js?v=20261222v47"></script>
   <script src="assets/js/script.js?v=20261222v47"></script>
+  <script src="assets/js/app-slider.js?v=20261222v49"></script>
   <script src="assets/js/tds.js?v=20261222v47"></script>
   <!-- WhatsApp QR code (generated for wa.me/918291915268) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>

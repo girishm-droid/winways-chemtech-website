@@ -29,6 +29,10 @@
 
   <link href="assets/css/style.css?v=20261224v48" rel="stylesheet">
   <link href="assets/css/industries.css?v=20261224v62" rel="stylesheet">
+  <style>
+    /* application cards that open a page: the arrow answers to hover and keyboard focus */
+    .app-tile:hover .prod-card__arrow, .app-tile:focus-within .prod-card__arrow { background: #3f3a96; color: #fff; transform: translateX(3px); }
+  </style>
 </head>
 <body>
   <!-- ============ PAGE LOADER ============ -->
@@ -131,14 +135,14 @@
             <img class="app-group__pic" src="assets/img/industries/apps-dry-mortars.jpg" alt="" width="780" height="438">
           </div>
           <ul class="app-tiles app-tiles--two">
-            <li class="app-tile"><span class="app-tile__img"><img src="assets/img/products/dm-adhesives.jpg" alt="Tile adhesive being spread with a notched trowel" width="480" height="346"></span><span class="app-tile__name">Tile Adhesives</span></li>
-            <li class="app-tile"><span class="app-tile__img"><img src="assets/img/products/dm-plasters.jpg" alt="Plaster being smoothed onto a wall with a float" width="480" height="346"></span><span class="app-tile__name">Plasters and Renders</span></li>
-            <li class="app-tile"><span class="app-tile__img"><img src="assets/img/products/dm-mortars.jpg" alt="Brick being laid on fresh mortar" width="480" height="346"></span><span class="app-tile__name">Block Jointing Mortars</span></li>
+            <li class="app-tile"><span class="app-tile__img"><img src="assets/img/products/dm-adhesives.jpg" alt="Tile adhesive being spread with a notched trowel" width="480" height="346"></span><a class="app-tile__name stretched-link text-decoration-none" href="application-tile-adhesive.html">Tile Adhesives</a><span class="prod-card__arrow me-3" aria-hidden="true"><i class="bi bi-arrow-right"></i></span></li>
+            <li class="app-tile"><span class="app-tile__img"><img src="assets/img/products/dm-plasters.jpg" alt="Plaster being smoothed onto a wall with a float" width="480" height="346"></span><a class="app-tile__name stretched-link text-decoration-none" href="application-plasters-renders.html">Plasters and Renders</a><span class="prod-card__arrow me-3" aria-hidden="true"><i class="bi bi-arrow-right"></i></span></li>
+            <li class="app-tile"><span class="app-tile__img"><img src="assets/img/products/dm-mortars.jpg" alt="Brick being laid on fresh mortar" width="480" height="346"></span><a class="app-tile__name stretched-link text-decoration-none" href="application-block-jointing-mortars.html">Block Jointing Mortars</a><span class="prod-card__arrow me-3" aria-hidden="true"><i class="bi bi-arrow-right"></i></span></li>
             <li class="app-tile"><span class="app-tile__img"><img src="assets/img/products/dm-floorings.jpg" alt="Floor tile being laid on ridged adhesive" width="480" height="346"></span><span class="app-tile__name">Flooring and Self-Levelling Compounds</span></li>
             <li class="app-tile"><span class="app-tile__img"><img src="assets/img/products/dm-sealing.jpg" alt="Sealer being rolled onto a concrete floor" width="480" height="346"></span><span class="app-tile__name">Cementitious Waterproofing and Sealing Slurries</span></li>
             <li class="app-tile"><span class="app-tile__img"><img src="assets/img/products/dm-repairs.jpg" alt="Cracked wall being filled with repair mortar" width="480" height="346"></span><span class="app-tile__name">Repair and Restoration Mortars</span></li>
-            <li class="app-tile"><span class="app-tile__img"><img src="assets/img/products/dm-grouts.jpg" alt="Grout being pressed into floor tile joints" width="480" height="346"></span><span class="app-tile__name">Tile and Industrial Grouts</span></li>
-            <li class="app-tile"><span class="app-tile__img"><img src="assets/img/products/dm-putties.jpg" alt="Wall putty on a finishing trowel" width="480" height="346"></span><span class="app-tile__name">Wall Putties and Skim Coats</span></li>
+            <li class="app-tile"><span class="app-tile__img"><img src="assets/img/products/dm-grouts.jpg" alt="Grout being pressed into floor tile joints" width="480" height="346"></span><a class="app-tile__name stretched-link text-decoration-none" href="application-tile-industrial-grouts.html">Tile and Industrial Grouts</a><span class="prod-card__arrow me-3" aria-hidden="true"><i class="bi bi-arrow-right"></i></span></li>
+            <li class="app-tile"><span class="app-tile__img"><img src="assets/img/products/dm-putties.jpg" alt="Wall putty on a finishing trowel" width="480" height="346"></span><a class="app-tile__name stretched-link text-decoration-none" href="application-wall-putties.html">Wall Putties and Skim Coats</a><span class="prod-card__arrow me-3" aria-hidden="true"><i class="bi bi-arrow-right"></i></span></li>
           </ul>
         </div>
         <div class="app-group app-group--rev" data-reveal>

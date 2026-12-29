@@ -1,0 +1,40 @@
+/* ==========================================================
+   Winways Chemtech – Application pages (application-*.html)
+   Builds on style.css + industries.css + details.css
+   ========================================================== */
+
+/* product cards: dosage line, note under the cards */
+.ap-add__dose { margin: 6px 0 0; font-size: 13px; font-weight: 500; color: var(--ind-body); }
+.ap-add__dose b { font-weight: 700; color: var(--ww-navy); }
+@media (min-width: 992px) { .ap-add .ap-add__head { min-height: 174px; } }
+@media (min-width: 1200px) { .ap-add .ap-add__head { min-height: 158px; } }
+.ap-dose-note { margin: 24px 0 0; font-size: 13px; line-height: 1.6; color: var(--ind-body); }
+
+/* relevant brands: one row, as many columns as brands */
+@media (min-width: 992px) { .ap-brand-row { grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); } }
+
+/* questions and answers */
+.ap-faqs { background: var(--ww-bg-soft); }
+.ap-faq { border: 1px solid var(--ind-line); border-radius: 14px; background: #fff; box-shadow: 0 8px 18px rgba(3, 27, 78, .04); }
+.ap-faq + .ap-faq { margin-top: 12px; }
+.ap-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; list-style: none; cursor: pointer; border-radius: 14px; }
+.ap-faq summary::-webkit-details-marker { display: none; }
+.ap-faq summary:focus-visible { outline: 3px solid var(--ww-cyan); outline-offset: 2px; }
+.ap-faq h3 { margin: 0; font-weight: 700; font-size: 17px; line-height: 1.4; color: var(--ww-navy); }
+.ap-faq summary i { flex: none; font-size: 16px; color: var(--ww-cyan); transition: transform .2s ease; }
+.ap-faq[open] summary i { transform: rotate(180deg); }
+.ap-faq p { margin: 0; padding: 0 22px 20px; font-size: 16px; line-height: 1.65; color: var(--ind-body); }
+
+/* tablets and phones: short lines follow the centred section titles, brand names stay inside their boxes */
+@media (max-width: 991.98px) {
+  .dt-head { text-align: center; }
+  section.ap-hero .ind-rule { margin-left: 0; }
+}
+@media (max-width: 575.98px) {
+  .ap-brand { padding-inline: 8px; }
+  .ap-brand__name { gap: 6px; font-size: 18px; letter-spacing: 1.2px; }
+  .ap-brand__name img { width: 18px; height: 18px; }
+  .ap-faq summary { padding: 16px; }
+  .ap-faq h3 { font-size: 16px; }
+  .ap-faq p { padding: 0 16px 16px; font-size: 15px; }
+}

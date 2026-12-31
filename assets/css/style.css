@@ -308,13 +308,17 @@ a.mega__app:hover i { color: var(--ww-cyan); transform: translateX(3px); }
   }
   .site-header .nav-mega:hover > .nav-link::after, .site-header .nav-mega:focus-within > .nav-link::after, .site-header .nav-mega > .nav-link.show::after { transform: scaleX(1); }
   .site-header .mega {
-    --mw: 232px; --aw: 206px; left: -21px; right: auto; top: 100%; width: var(--mw); min-width: 0; margin-top: 14px !important; padding: 8px;
+    --mw: 232px; --aw: 210px; left: -21px; right: auto; top: 100%; width: var(--mw); min-width: 0; margin-top: 14px !important; padding: 8px;
     border: 1px solid #e3eaf3; border-radius: 12px; background: #fff; box-shadow: 0 16px 40px rgba(3, 27, 78, .16);
   }
   .site-header .mega::before { top: -16px; height: 16px; }
-  .site-header .nav-mega:focus-within > .mega { display: block; }
+  .site-header .mega::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: var(--hold, 0px); } /* see script.js */
+  .site-header .nav-mega:focus-within > .mega, .site-header .nav-mega.is-leaving > .mega { display: block; }
+  .site-header .nav-mega.is-closed > .mega { display: none; }
   .site-header .nav-mega:hover > .mega, .site-header .nav-mega:focus-within > .mega, .site-header .mega.show { animation: megaIn .22s ease; }
-  .mega__full, .mega__row .mega__icon, .mega__row small, .mega__row .mega__chev { display: none; }
+  .mega__full, .mega__row .mega__icon, .mega__row small, .mega__item > .mega__row .mega__chev { display: none; }
+  .mega__prod .mega__chev { font-size: 10px; color: #0f6a8d; opacity: .45; }
+  .mega__prod.is-active .mega__chev { opacity: 1; transform: translateX(2px); }
   .mega__item { border-radius: 8px; transition: background .2s ease; }
   .mega__item + .mega__item { margin-top: 3px; }
   .mega__item.is-open { background: #edf8fc; }
@@ -326,31 +330,37 @@ a.mega__app:hover i { color: var(--ww-cyan); transform: translateX(3px); }
     background: linear-gradient(currentColor, currentColor) center / 13px 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 13px no-repeat;
   }
   .mega__item.is-open > .mega__row::after { background-size: 13px 1.5px, 0 0; }
-  .mega__item > .mega__row:hover { background: #edf8fc; color: #1587ae; }
-  .mega__item.is-open > .mega__row, .mega__item > .mega__row.active { color: #1587ae; }
+  .mega__item > .mega__row:hover { background: #edf8fc; color: #0f6a8d; }
+  .mega__item.is-open > .mega__row, .mega__item > .mega__row.active { color: #0f6a8d; }
   .mega__panel { display: none; padding: 0 6px 8px; }
   .mega__item.is-open > .mega__panel { display: block; animation: megaSwap .2s ease; }
-  .mega__prod > .mega__row { padding: 8px 10px 6px 18px; border-radius: 7px; color: #1587ae; }
+  .mega__prod > .mega__row { padding: 8px 10px 6px 18px; border-radius: 7px; color: #0f6a8d; }
   .mega__prod > .mega__row strong { font-weight: 600; font-size: 15px; }
   .mega__prod.is-active > .mega__row, .mega__prod > .mega__row:hover, .mega__prod > .mega__row.active { background: #d5eef7; color: var(--ww-navy); }
   .mega__apps { /* small box beside the list */
-    display: none; position: absolute; left: 100%; top: -1px; width: var(--aw); min-height: calc(100% + 2px); margin-left: 6px !important; padding: 8px !important;
+    display: none; position: absolute; left: 100%; top: var(--apps-top, -1px); width: var(--aw); margin-left: 6px !important; padding: 8px !important;
     border: 1px solid #e3eaf3; border-radius: 12px; background: #fff; box-shadow: 0 16px 40px rgba(3, 27, 78, .16);
   }
-  .mega__apps::before { content: "Applications"; display: block; padding: 8px 10px 6px; font-weight: 700; font-size: 12px; line-height: 1.3; letter-spacing: 1px; text-transform: uppercase; color: #6b7890; }
   .mega__apps::after { content: ""; position: absolute; left: -8px; top: 0; bottom: 0; width: 8px; } /* keeps the menu open while the mouse crosses the gap */
   .mega__prod.is-active > .mega__apps { display: block; animation: megaApps .18s ease; }
-  .mega__apps .mega__more { display: none; }
-  .mega__app { padding: 8px 10px 6px; font-size: 14px; line-height: 1.3; }
+  .mega__head { padding: 8px 10px 9px; border-bottom: 1px solid #e8edf5; }
+  .mega__head strong { display: block; font-weight: 700; font-size: 16px; line-height: 1.25; color: var(--ww-navy); }
+  .mega__head small { display: block; font-weight: 500; font-size: 13px; line-height: 1.3; color: #55627a; }
+  .mega__label { padding: 10px 10px 3px; font-weight: 700; font-size: 11.5px; line-height: 1.3; letter-spacing: 1px; text-transform: uppercase; color: #5f6c84; }
+  span.mega__app { color: #47546c; cursor: default; } /* no page yet, so it must not look like a link */
+  .mega__apps .mega__more { display: flex; margin-top: 5px; padding: 10px 10px 5px; border-top: 1px solid #e8edf5; font-size: 14px; }
+  .mega__app { padding: 7px 10px 5px; font-size: 14px; line-height: 1.3; }
   .mega__panel > .mega__more { padding: 8px 10px 4px 18px; font-size: 13.5px; }
   .mega__row:focus-visible, .mega__app:focus-visible { outline: 2px solid var(--ww-cyan); outline-offset: -2px; }
   .mega__foot { margin-top: 6px; padding: 11px 12px 5px; border-top: 1px solid #e8edf5; }
 }
-@media (min-width: 1340px) { .site-header .mega { --mw: 256px; --aw: 222px; } }
+@media (min-width: 1340px) { .site-header .mega { --mw: 256px; --aw: 232px; } }
 @media (min-width: 992px) and (max-height: 640px) { /* short laptop screens */
   .mega__item > .mega__row { padding-block: 8px 6px; }
   .mega__prod > .mega__row { padding-block: 6px 4px; }
-  .mega__app { padding-block: 6px 4px; }
+  .mega__app { padding-block: 4px 2px; }
+  .mega__head { padding-block: 4px 5px; }
+  .mega__label { padding-top: 6px; }
 }
 @keyframes megaIn { from { opacity: 0; transform: translateY(8px); } }
 @keyframes megaSwap { from { opacity: 0; transform: translateY(-4px); } }
@@ -358,7 +368,7 @@ a.mega__app:hover i { color: var(--ww-cyan); transform: translateX(3px); }
 @media (prefers-reduced-motion: reduce) { .site-header .mega, .site-header .mega__panel, .site-header .mega__apps { animation: none !important; } }
 
 @media (max-width: 991.98px) { /* phone and tablet: each step opens below the one before */
-  .mega__short { display: none; }
+  .mega__short, .mega__head, .mega__label { display: none; }
   .site-header .mega { padding: 8px; border-radius: 14px; }
   .mega__item + .mega__item, .mega__prod + .mega__prod { margin-top: 2px; }
   .mega__chev { transform: rotate(90deg); }

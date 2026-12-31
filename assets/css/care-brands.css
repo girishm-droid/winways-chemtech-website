@@ -1,0 +1,45 @@
+/* ==========================================================
+   Personal care brand names (GLUCOSET, DERMANOVA, VISCOGEN ...)
+   Brown wordmark in Alatsi, product type below in League Spartan.
+   Load last, on the personal care pages only.
+   ========================================================== */
+
+/* brand name */
+.brand-block--care .pcard__list--brands strong,
+.pd-brands--care .pd-brands__name,
+.ap-cards--text .ap-add .ap-add__brand,
+.ap-uses ~ .ap-brands .ap-brand__name {
+  font-family: "Alatsi", "Josefin Sans", sans-serif;
+  font-weight: 400;
+  letter-spacing: .085em;
+  color: #3c1700;
+}
+.brand-block--care .pcard__list--brands strong { font-size: 27px; line-height: 1.05; }
+.pd-brands--care .pd-brands__name { font-size: 24px; line-height: 1.05; }
+.ap-cards--text .ap-add .ap-add__brand { font-size: 29px; line-height: 1.05; }
+.ap-uses ~ .ap-brands .ap-brand__name { font-size: 24px; }
+
+/* product type under the name */
+.brand-block--care .pcard__list--brands span,
+.pd-brands--care .pd-brands__type,
+.ap-cards--text .ap-add__type,
+.ap-uses ~ .ap-brands .ap-brand small {
+  font-family: "League Spartan", "Josefin Sans", sans-serif;
+  font-weight: 500;
+  letter-spacing: .02em;
+  color: #000;
+}
+.brand-block--care .pcard__list--brands span { font-size: 16px; line-height: 1.25; }
+.pd-brands--care .pd-brands__type { font-size: 16.5px; line-height: 1.25; }
+.ap-cards--text .ap-add__type { margin-top: 3px; font-size: 16px; line-height: 1.25; }
+.ap-uses ~ .ap-brands .ap-brand small { font-size: 14px; line-height: 1.25; }
+
+@media (max-width: 991.98px) {
+  .ap-uses ~ .ap-brands .ap-brand__name { font-size: 20px; }
+}
+@media (max-width: 575.98px) {
+  .brand-block--care .pcard__list--brands strong { font-size: 25px; }
+  .ap-cards--text .ap-add .ap-add__brand { font-size: 27px; }
+  .ap-uses ~ .ap-brands .ap-brand__name { font-size: 17px; letter-spacing: .05em; }
+  .ap-uses ~ .ap-brands .ap-brand small { font-size: 13px; }
+}

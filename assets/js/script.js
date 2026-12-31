@@ -67,10 +67,59 @@
     }
   });
 
+  /* ---------- Industries menu ---------- */
+  var mega = document.querySelector(".site-header .nav-mega");
+  if (mega) {
+    var megaItems = [].slice.call(mega.querySelectorAll(".mega__item"));
+    var megaToggle = mega.querySelector(".dropdown-toggle");
+    var wide = window.matchMedia("(min-width: 992px)");
+    var canHover = window.matchMedia("(hover: hover)");
+    var megaTimer;
+    var showIndustry = function (item) {
+      megaItems.forEach(function (i) { i.classList.toggle("is-active", i === item); });
+    };
+    // with a mouse the menu opens on hover, so a click on "Industries" opens the page itself
+    var setToggle = function () {
+      if (wide.matches && canHover.matches) { megaToggle.removeAttribute("data-bs-toggle"); megaToggle.removeAttribute("role"); megaToggle.removeAttribute("aria-expanded"); }
+      else { megaToggle.setAttribute("data-bs-toggle", "dropdown"); megaToggle.setAttribute("role", "button"); if (!megaToggle.hasAttribute("aria-expanded")) megaToggle.setAttribute("aria-expanded", "false"); }
+    };
+    setToggle();
+    if (wide.addEventListener) wide.addEventListener("change", setToggle);
+    megaItems.forEach(function (item) {
+      var link = item.querySelector(".mega__ind");
+      // short wait, so moving across to the products does not switch the list
+      link.addEventListener("mouseenter", function () { clearTimeout(megaTimer); megaTimer = setTimeout(showIndustry, 90, item); });
+      link.addEventListener("mouseleave", function () { clearTimeout(megaTimer); });
+      link.addEventListener("focus", function () { if (wide.matches && canHover.matches) showIndustry(item); });
+      link.setAttribute("aria-expanded", "false");
+      link.addEventListener("click", function (e) {
+        if (!wide.matches) { // phone and tablet: open the products below
+          e.preventDefault();
+          var open = !item.classList.contains("is-open");
+          megaItems.forEach(function (i) {
+            i.classList.toggle("is-open", open && i === item);
+            i.querySelector(".mega__ind").setAttribute("aria-expanded", String(open && i === item));
+          });
+        } else if (!canHover.matches && !item.classList.contains("is-active")) { // wide touch screen: first tap shows the products
+          e.preventDefault();
+          showIndustry(item);
+        } else if (link.tagName === "BUTTON") showIndustry(item);
+      });
+      // open on the industry of the current page
+      item.querySelectorAll("a[href]").forEach(function (a) {
+        if (a.getAttribute("href") !== page || a.classList.contains("mega__all")) return;
+        a.classList.add("active");
+        a.setAttribute("aria-current", "page");
+        megaToggle.classList.add("active");
+        showIndustry(item);
+      });
+    });
+  }
+
   /* ---------- Close mobile offcanvas after choosing a link ---------- */
   var offcanvasEl = document.getElementById("mainNav");
   if (offcanvasEl && window.bootstrap) {
-    offcanvasEl.querySelectorAll("a:not(.dropdown-toggle)").forEach(function (a) {
+    offcanvasEl.querySelectorAll("a:not(.dropdown-toggle):not(.mega__ind)").forEach(function (a) {
       a.addEventListener("click", function () {
         var oc = bootstrap.Offcanvas.getInstance(offcanvasEl);
         if (oc) oc.hide();

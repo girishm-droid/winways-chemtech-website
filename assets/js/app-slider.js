@@ -5,6 +5,7 @@
    / touch pauses, swipe moves it. One row of tiles.
    Markup: [data-app-slider] > .app-slider__viewport > .app-slider__track > .app-slide
            buttons .as-prev / .as-next inside [data-app-slider]
+           data-step on the slider moves one whole tile at a time instead of gliding
    ========================================================== */
 (function () {
   "use strict";
@@ -36,6 +37,8 @@
     var offset = 0, nudge = 0, paused = false, last = null;
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    var stepped = root.hasAttribute("data-step"), lastStep = 0;
+
     function step() {
       var first = track.children[0];
       if (!first) return 0;
@@ -55,6 +58,12 @@
         var move = nudge * Math.min(1, dt * 8);
         if (Math.abs(nudge - move) < 0.5) move = nudge;
         offset += move; nudge -= move;
+      } else if (stepped) {
+        var s = step();
+        if (s > 0 && s !== lastStep) { // first run, or the screen was resized
+          if (lastStep) offset = Math.round(offset / lastStep) * s;
+          lastStep = s;
+        }
       } else if (!paused && !reduced) {
         offset += SPEED * dt;
       }
@@ -81,6 +90,15 @@
       startX = null;
       setTimeout(function () { paused = false; }, 2500);
     }, { passive: true });
+
+    if (stepped) {
+      if (!reduced) setInterval(function () { if (!paused && nudge === 0 && !document.hidden) nudge += step(); }, 3000);
+      viewport.addEventListener("focusin", function (e) { // keyboard: bring the focused tile into view
+        var s = step(), i = Array.prototype.indexOf.call(track.children, e.target.closest(".app-slide"));
+        viewport.scrollLeft = 0;
+        if (s > 0 && i > -1 && !e.target.matches(":active")) nudge = i * s - offset;
+      });
+    }
 
     requestAnimationFrame(frame);
   });

@@ -27,8 +27,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link href="assets/css/style.css?v=20261224v48" rel="stylesheet">
-  <link href="assets/css/industries.css?v=20261224v62" rel="stylesheet">
+  <link href="assets/css/style.css?v=20261231v49" rel="stylesheet">
+  <link href="assets/css/industries.css?v=20261231v63" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&family=League+Spartan:wght@500&display=swap" rel="stylesheet">
+  <link href="assets/css/care-brands.css?v=20261231v1" rel="stylesheet">
 </head>
 <body>
   <!-- ============ PAGE LOADER ============ -->
@@ -145,7 +147,10 @@
 
         </div>
 
-        <div class="row ind-prods">
+        <div class="ind-split">
+          <div class="ind-split__prods">
+            <h3 class="brand-group brand-group--lg">Products</h3>
+            <div class="row ind-prods">
           <div class="col-md-6" data-reveal>
             <a class="pcard" href="product-details.html">
               <img class="pcard__icon" src="assets/img/industries/brand-leaf.png" alt="Proprietary Brands" title="Proprietary Brands" width="24" height="24">
@@ -205,6 +210,33 @@
               <span class="pcard__more" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
             </a>
           </div>
+            </div>
+          </div>
+          <div class="ind-split__apps" data-reveal>
+            <h3 class="brand-group brand-group--lg">Applications</h3>
+            <div class="app-slider" data-app-slider data-step role="group" aria-label="Dry mortar and construction chemical applications">
+              <div class="app-slider__nav">
+                <button type="button" class="lc-btn lc-prev as-prev" aria-label="Previous applications"><img src="assets/img/arrow-left.svg" alt="" width="16" height="16"></button>
+                <button type="button" class="lc-btn lc-next as-next" aria-label="Next applications"><img src="assets/img/arrow-right.svg" alt="" width="16" height="16"></button>
+              </div>
+              <div class="app-slider__viewport">
+                <div class="app-slider__track">
+                  <div class="app-slide"><a class="ind-app" href="application-tile-adhesive.html"><span class="ind-app__icon"><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i></span><span class="ind-app__name">Tile Adhesives</span></a></div>
+                  <div class="app-slide"><a class="ind-app" href="application-plasters-renders.html"><span class="ind-app__icon"><i class="bi bi-brush" aria-hidden="true"></i></span><span class="ind-app__name">Plasters and Renders</span></a></div>
+                  <div class="app-slide"><a class="ind-app" href="application-block-jointing-mortars.html"><span class="ind-app__icon"><i class="bi bi-bricks" aria-hidden="true"></i></span><span class="ind-app__name">Block Jointing Mortars</span></a></div>
+                  <div class="app-slide"><a class="ind-app" href="application-flooring-self-levelling.html"><span class="ind-app__icon"><i class="bi bi-layers" aria-hidden="true"></i></span><span class="ind-app__name">Flooring and Self-Levelling</span></a></div>
+                  <div class="app-slide"><a class="ind-app" href="application-cementitious-waterproofing.html"><span class="ind-app__icon"><i class="bi bi-umbrella" aria-hidden="true"></i></span><span class="ind-app__name">Cementitious Waterproofing</span></a></div>
+                  <div class="app-slide"><a class="ind-app" href="application-repair-restoration-mortars.html"><span class="ind-app__icon"><i class="bi bi-tools" aria-hidden="true"></i></span><span class="ind-app__name">Repair and Restoration Mortars</span></a></div>
+                  <div class="app-slide"><a class="ind-app" href="application-tile-industrial-grouts.html"><span class="ind-app__icon"><i class="bi bi-grid-3x3" aria-hidden="true"></i></span><span class="ind-app__name">Tile and Industrial Grouts</span></a></div>
+                  <div class="app-slide"><a class="ind-app" href="application-wall-putties.html"><span class="ind-app__icon"><i class="bi bi-palette" aria-hidden="true"></i></span><span class="ind-app__name">Wall Putties and Skim Coats</span></a></div>
+                  <div class="app-slide"><a class="ind-app" href="application-construction-sealants.html"><span class="ind-app__icon"><i class="bi bi-link-45deg" aria-hidden="true"></i></span><span class="ind-app__name">Construction Sealants</span></a></div>
+                  <div class="app-slide"><a class="ind-app" href="application-integral-waterproofing.html"><span class="ind-app__icon"><i class="bi bi-shield-check" aria-hidden="true"></i></span><span class="ind-app__name">Integral Waterproofing</span></a></div>
+                  <div class="app-slide"><a class="ind-app" href="application-shotcrete-accelerators.html"><span class="ind-app__icon"><i class="bi bi-speedometer2" aria-hidden="true"></i></span><span class="ind-app__name">Shotcrete Accelerators</span></a></div>
+                  <div class="app-slide"><div class="ind-app"><span class="ind-app__icon"><i class="bi bi-gear" aria-hidden="true"></i></span><span class="ind-app__name">Speciality Chemical Formulations</span></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- ===== Paints, Coatings & Inks ===== -->
@@ -215,7 +247,10 @@
               <h2 class="brand-head__title">Paints, Inks and Coatings</h2>
             </div>
           </div>
-          <div class="row ind-prods">
+          <div class="ind-split">
+            <div class="ind-split__prods">
+              <h3 class="brand-group brand-group--lg">Products</h3>
+              <div class="row ind-prods">
             <div class="col-md-6" data-reveal>
               <a class="pcard pcard--list pcard--noicon" href="product-thickeners.html">
                 <h3 class="pcard__name pcard__name--title">Thickeners</h3>
@@ -264,6 +299,26 @@
                 <span class="pcard__more" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
               </a>
             </div>
+              </div>
+            </div>
+          <div class="ind-split__apps" data-reveal>
+            <h3 class="brand-group brand-group--lg">Applications</h3>
+            <div class="app-slider" data-app-slider data-step role="group" aria-label="Paint, ink and coating applications">
+              <div class="app-slider__nav">
+                <button type="button" class="lc-btn lc-prev as-prev" aria-label="Previous applications"><img src="assets/img/arrow-left.svg" alt="" width="16" height="16"></button>
+                <button type="button" class="lc-btn lc-next as-next" aria-label="Next applications"><img src="assets/img/arrow-right.svg" alt="" width="16" height="16"></button>
+              </div>
+              <div class="app-slider__viewport">
+                <div class="app-slider__track">
+                  <div class="app-slide"><div class="ind-app"><span class="ind-app__icon"><i class="bi bi-droplet" aria-hidden="true"></i></span><span class="ind-app__name">Water-based Paints</span></div></div>
+                  <div class="app-slide"><div class="ind-app"><span class="ind-app__icon"><i class="bi bi-layers" aria-hidden="true"></i></span><span class="ind-app__name">Primers</span></div></div>
+                  <div class="app-slide"><div class="ind-app"><span class="ind-app__icon"><i class="bi bi-paint-bucket" aria-hidden="true"></i></span><span class="ind-app__name">Distempers</span></div></div>
+                  <div class="app-slide"><div class="ind-app"><span class="ind-app__icon"><i class="bi bi-building-gear" aria-hidden="true"></i></span><span class="ind-app__name">Industrial Coatings</span></div></div>
+                  <div class="app-slide"><div class="ind-app"><span class="ind-app__icon"><i class="bi bi-fire" aria-hidden="true"></i></span><span class="ind-app__name">Foundry Coatings</span></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
           </div>
         </div>
 
@@ -275,7 +330,10 @@
               <h2 class="brand-head__title">Home, Personal Care<br>and Cosmetics</h2>
             </div>
           </div>
-          <div class="row ind-prods">
+          <div class="ind-split">
+            <div class="ind-split__prods">
+              <h3 class="brand-group brand-group--lg">Products</h3>
+              <div class="row ind-prods">
             <div class="col-md-6" data-reveal>
               <a class="pcard pcard--list pcard--noicon" href="product-care-surfactants.html">
                 <h3 class="pcard__name pcard__name--title">Surfactants</h3>
@@ -319,6 +377,28 @@
                 <span class="pcard__more" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
               </a>
             </div>
+              </div>
+            </div>
+          <div class="ind-split__apps" data-reveal>
+            <h3 class="brand-group brand-group--lg">Applications</h3>
+            <div class="app-slider" data-app-slider data-step role="group" aria-label="Home and personal care applications">
+              <div class="app-slider__nav">
+                <button type="button" class="lc-btn lc-prev as-prev" aria-label="Previous applications"><img src="assets/img/arrow-left.svg" alt="" width="16" height="16"></button>
+                <button type="button" class="lc-btn lc-next as-next" aria-label="Next applications"><img src="assets/img/arrow-right.svg" alt="" width="16" height="16"></button>
+              </div>
+              <div class="app-slider__viewport">
+                <div class="app-slider__track">
+                  <div class="app-slide"><a class="ind-app" href="application-hair-care.html"><span class="ind-app__icon"><i class="bi bi-scissors" aria-hidden="true"></i></span><span class="ind-app__name">Hair Care</span></a></div>
+                  <div class="app-slide"><a class="ind-app" href="application-skin-care.html"><span class="ind-app__icon"><i class="bi bi-flower1" aria-hidden="true"></i></span><span class="ind-app__name">Skin Care</span></a></div>
+                  <div class="app-slide"><a class="ind-app" href="application-pet-care.html"><span class="ind-app__icon"><i class="bi bi-heart" aria-hidden="true"></i></span><span class="ind-app__name">Pet Care</span></a></div>
+                  <div class="app-slide"><a class="ind-app" href="application-baby-care.html"><span class="ind-app__icon"><i class="bi bi-balloon" aria-hidden="true"></i></span><span class="ind-app__name">Baby Care</span></a></div>
+                  <div class="app-slide"><a class="ind-app" href="application-oral-care.html"><span class="ind-app__icon"><i class="bi bi-emoji-smile" aria-hidden="true"></i></span><span class="ind-app__name">Oral Care</span></a></div>
+                  <div class="app-slide"><a class="ind-app" href="application-makeup-colour-cosmetics.html"><span class="ind-app__icon"><i class="bi bi-palette" aria-hidden="true"></i></span><span class="ind-app__name">Make-up</span></a></div>
+                  <div class="app-slide"><a class="ind-app" href="application-home-care-surface-cleaning.html"><span class="ind-app__icon"><i class="bi bi-house-heart" aria-hidden="true"></i></span><span class="ind-app__name">Home Care</span></a></div>
+                </div>
+              </div>
+            </div>
+          </div>
           </div>
         </div>
       </div>
@@ -329,7 +409,7 @@
   <script src="assets/js/layout.js?v=20261222v47" data-part="footer"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/script.js?v=20261222v47"></script>
-  <script src="assets/js/app-slider.js?v=20261222v49"></script>
+  <script src="assets/js/script.js?v=20261231v48"></script>
+  <script src="assets/js/app-slider.js?v=20261231v50"></script>
 </body>
 </html>

@@ -30,6 +30,10 @@
   <link href="assets/css/style.css?v=20261224v48" rel="stylesheet">
   <link href="assets/css/industries.css?v=20261224v62" rel="stylesheet">
   <link href="assets/css/industries-personal-care.css?v=20261228v51" rel="stylesheet">
+  <style>
+    /* application cards that open a page: the arrow answers to hover and keyboard focus */
+    .app-tile:hover .prod-card__arrow, .app-tile:focus-within .prod-card__arrow { background: #3f3a96; color: #fff; transform: translateX(3px); }
+  </style>
 </head>
 <body>
   <!-- ============ PAGE LOADER ============ -->
@@ -137,13 +141,13 @@
           <span class="ind-rule"></span>
         </div>
         <ul class="app-tiles app-tiles--four" data-reveal>
-          <li class="app-tile"><span class="app-tile__img"><img src="assets/img/products/pcare-hair.jpg" alt="Person washing hair with shampoo foam" width="480" height="346"></span><span class="app-tile__name">Hair Care</span></li>
-          <li class="app-tile"><span class="app-tile__img"><img src="assets/img/products/pcare-skin.jpg" alt="Smiling person touching their cheek" width="480" height="346"></span><span class="app-tile__name">Skin Care</span></li>
-          <li class="app-tile"><span class="app-tile__img"><img src="assets/img/products/pcare-pet.jpg" alt="Puppy and kitten side by side" width="480" height="346"></span><span class="app-tile__name">Pet Care</span></li>
-          <li class="app-tile"><span class="app-tile__img"><img src="assets/img/products/pcare-baby.jpg" alt="Baby wrapped in a white hooded towel" width="480" height="346"></span><span class="app-tile__name">Baby Care</span></li>
-          <li class="app-tile"><span class="app-tile__img"><img src="assets/img/products/pcare-toothpaste.jpg" alt="Toothbrush with blue and white toothpaste" width="480" height="346"></span><span class="app-tile__name">Oral Care</span></li>
-          <li class="app-tile"><span class="app-tile__img"><img src="assets/img/products/pcare-makeup.jpg" alt="Make-up bottles, creams and pencils" width="480" height="346"></span><span class="app-tile__name">Make-up &amp; Colour Cosmetics</span></li>
-          <li class="app-tile"><span class="app-tile__img"><img src="assets/img/products/pcare-home.jpg" alt="Spray bottles with sponges and folded cloths" width="480" height="346"></span><span class="app-tile__name">Home Care &amp; Surface Cleaning</span></li>
+          <li class="app-tile"><span class="app-tile__img"><img src="assets/img/products/pcare-hair.jpg" alt="Person washing hair with shampoo foam" width="480" height="346"></span><a class="app-tile__name stretched-link text-decoration-none" href="application-hair-care.html">Hair Care</a><span class="prod-card__arrow me-3" aria-hidden="true"><i class="bi bi-arrow-right"></i></span></li>
+          <li class="app-tile"><span class="app-tile__img"><img src="assets/img/products/pcare-skin.jpg" alt="Smiling person touching their cheek" width="480" height="346"></span><a class="app-tile__name stretched-link text-decoration-none" href="application-skin-care.html">Skin Care</a><span class="prod-card__arrow me-3" aria-hidden="true"><i class="bi bi-arrow-right"></i></span></li>
+          <li class="app-tile"><span class="app-tile__img"><img src="assets/img/products/pcare-pet.jpg" alt="Puppy and kitten side by side" width="480" height="346"></span><a class="app-tile__name stretched-link text-decoration-none" href="application-pet-care.html">Pet Care</a><span class="prod-card__arrow me-3" aria-hidden="true"><i class="bi bi-arrow-right"></i></span></li>
+          <li class="app-tile"><span class="app-tile__img"><img src="assets/img/products/pcare-baby.jpg" alt="Baby wrapped in a white hooded towel" width="480" height="346"></span><a class="app-tile__name stretched-link text-decoration-none" href="application-baby-care.html">Baby Care</a><span class="prod-card__arrow me-3" aria-hidden="true"><i class="bi bi-arrow-right"></i></span></li>
+          <li class="app-tile"><span class="app-tile__img"><img src="assets/img/products/pcare-toothpaste.jpg" alt="Toothbrush with blue and white toothpaste" width="480" height="346"></span><a class="app-tile__name stretched-link text-decoration-none" href="application-oral-care.html">Oral Care</a><span class="prod-card__arrow me-3" aria-hidden="true"><i class="bi bi-arrow-right"></i></span></li>
+          <li class="app-tile"><span class="app-tile__img"><img src="assets/img/products/pcare-makeup.jpg" alt="Make-up bottles, creams and pencils" width="480" height="346"></span><a class="app-tile__name stretched-link text-decoration-none" href="application-makeup-colour-cosmetics.html">Make-up &amp; Colour Cosmetics</a><span class="prod-card__arrow me-3" aria-hidden="true"><i class="bi bi-arrow-right"></i></span></li>
+          <li class="app-tile"><span class="app-tile__img"><img src="assets/img/products/pcare-home.jpg" alt="Spray bottles with sponges and folded cloths" width="480" height="346"></span><a class="app-tile__name stretched-link text-decoration-none" href="application-home-care-surface-cleaning.html">Home Care &amp; Surface Cleaning</a><span class="prod-card__arrow me-3" aria-hidden="true"><i class="bi bi-arrow-right"></i></span></li>
         </ul>
       </div>
     </section>

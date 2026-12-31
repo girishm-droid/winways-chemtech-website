@@ -38,3 +38,11 @@
   .ap-faq h3 { font-size: 16px; }
   .ap-faq p { padding: 0 16px 16px; font-size: 15px; }
 }
+
+/* pages without dosages: shorter card heads; a single product card uses the full width */
+@media (min-width: 992px) { .ap-cards--plain .ap-add .ap-add__head { min-height: 126px; } }
+.ap-cards--plain .ap-add .ap-add__list { min-height: 128px; }
+.ap-cards--one .ap-add .ap-add__list { min-height: 0; }
+@media (min-width: 992px) {
+  .ap-cards--one .ap-add__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; }
+}

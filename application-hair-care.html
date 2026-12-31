@@ -30,7 +30,7 @@
   <link href="assets/css/style.css?v=20261231v52" rel="stylesheet">
   <link href="assets/css/industries.css?v=20261231v63" rel="stylesheet">
   <link href="assets/css/details.css?v=20261224v60" rel="stylesheet">
-  <link href="assets/css/applications.css?v=20261231v2" rel="stylesheet">
+  <link href="assets/css/applications.css?v=20261231v3" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Alatsi&family=League+Spartan:wght@500&display=swap" rel="stylesheet">
   <link href="assets/css/care-brands.css?v=20261231v1" rel="stylesheet">
 </head>
@@ -87,17 +87,25 @@
           <h2 class="ind-section-title">Hair Care Applications</h2>
           <span class="ind-rule"></span>
         </div>
-        <ul class="ap-uses__list" data-reveal>
-          <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Shampoos</li>
-          <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Conditioners</li>
-          <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Hair Serums</li>
-          <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Hair Masks</li>
-          <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Hair Gels</li>
-          <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Hair Oils</li>
-          <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Hair Sprays</li>
-          <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Anti-Dandruff Shampoos</li>
-          <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Hair Styling Products</li>
-        </ul>
+        <div class="app-slider ap-uses__slider" data-app-slider data-step data-fit role="group" aria-label="Hair Care Applications" data-reveal>
+          <div class="app-slider__nav">
+            <button type="button" class="lc-btn lc-prev as-prev" aria-label="Previous applications"><img src="assets/img/arrow-left.svg" alt="" width="16" height="16"></button>
+            <button type="button" class="lc-btn lc-next as-next" aria-label="Next applications"><img src="assets/img/arrow-right.svg" alt="" width="16" height="16"></button>
+          </div>
+          <div class="app-slider__viewport">
+            <div class="app-slider__track">
+                <div class="app-slide"><div class="ind-app"><span class="ind-app__icon"><i class="bi bi-droplet" aria-hidden="true"></i></span><span class="ind-app__name">Shampoos</span></div></div>
+                <div class="app-slide"><div class="ind-app"><span class="ind-app__icon"><i class="bi bi-droplet-half" aria-hidden="true"></i></span><span class="ind-app__name">Conditioners</span></div></div>
+                <div class="app-slide"><div class="ind-app"><span class="ind-app__icon"><i class="bi bi-eyedropper" aria-hidden="true"></i></span><span class="ind-app__name">Hair Serums</span></div></div>
+                <div class="app-slide"><div class="ind-app"><span class="ind-app__icon"><i class="bi bi-stars" aria-hidden="true"></i></span><span class="ind-app__name">Hair Masks</span></div></div>
+                <div class="app-slide"><div class="ind-app"><span class="ind-app__icon"><i class="bi bi-water" aria-hidden="true"></i></span><span class="ind-app__name">Hair Gels</span></div></div>
+                <div class="app-slide"><div class="ind-app"><span class="ind-app__icon"><i class="bi bi-moisture" aria-hidden="true"></i></span><span class="ind-app__name">Hair Oils</span></div></div>
+                <div class="app-slide"><div class="ind-app"><span class="ind-app__icon"><i class="bi bi-wind" aria-hidden="true"></i></span><span class="ind-app__name">Hair Sprays</span></div></div>
+                <div class="app-slide"><div class="ind-app"><span class="ind-app__icon"><i class="bi bi-shield-check" aria-hidden="true"></i></span><span class="ind-app__name">Anti-Dandruff Shampoos</span></div></div>
+                <div class="app-slide"><div class="ind-app"><span class="ind-app__icon"><i class="bi bi-scissors" aria-hidden="true"></i></span><span class="ind-app__name">Hair Styling Products</span></div></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -360,5 +368,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="assets/js/script.js?v=20261231v48"></script>
+  <script src="assets/js/app-slider.js?v=20261231v51"></script>
 </body>
 </html>

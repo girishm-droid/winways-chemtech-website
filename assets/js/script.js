@@ -67,16 +67,16 @@
     }
   });
 
-  /* ---------- Industries menu ---------- */
+  /* ---------- Industries menu: industry > product > application ---------- */
   var mega = document.querySelector(".site-header .nav-mega");
   if (mega) {
-    var megaItems = [].slice.call(mega.querySelectorAll(".mega__item"));
     var megaToggle = mega.querySelector(".dropdown-toggle");
     var wide = window.matchMedia("(min-width: 992px)");
     var canHover = window.matchMedia("(hover: hover)");
     var megaTimer;
-    var showIndustry = function (item) {
-      megaItems.forEach(function (i) { i.classList.toggle("is-active", i === item); });
+    // marks one row of a list and clears the others
+    var pick = function (item, name) {
+      [].forEach.call(item.parentNode.children, function (i) { i.classList.toggle(name, i === item); });
     };
     // with a mouse the menu opens on hover, so a click on "Industries" opens the page itself
     var setToggle = function () {
@@ -85,41 +85,41 @@
     };
     setToggle();
     if (wide.addEventListener) wide.addEventListener("change", setToggle);
-    megaItems.forEach(function (item) {
-      var link = item.querySelector(".mega__ind");
-      // short wait, so moving across to the products does not switch the list
-      link.addEventListener("mouseenter", function () { clearTimeout(megaTimer); megaTimer = setTimeout(showIndustry, 90, item); });
+    mega.querySelectorAll(".mega__item, .mega__prod").forEach(function (item) {
+      var link = item.querySelector(".mega__row");
+      // short wait, so moving across to the next column does not switch the list
+      link.addEventListener("mouseenter", function () { if (!canHover.matches) return; clearTimeout(megaTimer); megaTimer = setTimeout(pick, 90, item, "is-active"); });
       link.addEventListener("mouseleave", function () { clearTimeout(megaTimer); });
-      link.addEventListener("focus", function () { if (wide.matches && canHover.matches) showIndustry(item); });
-      link.setAttribute("aria-expanded", "false");
+      link.addEventListener("focus", function () { if (wide.matches && canHover.matches) pick(item, "is-active"); });
       link.addEventListener("click", function (e) {
-        if (!wide.matches) { // phone and tablet: open the products below
+        if (!wide.matches) { // phone and tablet: open the next step below
           e.preventDefault();
           var open = !item.classList.contains("is-open");
-          megaItems.forEach(function (i) {
-            i.classList.toggle("is-open", open && i === item);
-            i.querySelector(".mega__ind").setAttribute("aria-expanded", String(open && i === item));
-          });
-        } else if (!canHover.matches && !item.classList.contains("is-active")) { // wide touch screen: first tap shows the products
+          pick(item, "is-open");
+          item.classList.toggle("is-open", open);
+          [].forEach.call(item.parentNode.children, function (i) { i.querySelector(".mega__row").setAttribute("aria-expanded", String(open && i === item)); });
+        } else if (!canHover.matches && !item.classList.contains("is-active")) { // wide touch screen: first tap shows the next step
           e.preventDefault();
-          showIndustry(item);
-        } else if (link.tagName === "BUTTON") showIndustry(item);
+          pick(item, "is-active");
+        }
       });
-      // open on the industry of the current page
-      item.querySelectorAll("a[href]").forEach(function (a) {
-        if (a.getAttribute("href") !== page || a.classList.contains("mega__all")) return;
-        a.classList.add("active");
-        a.setAttribute("aria-current", "page");
-        megaToggle.classList.add("active");
-        showIndustry(item);
-      });
+    });
+    // open on the industry and product of the current page
+    var megaHere = [].filter.call(mega.querySelectorAll(".mega__row[href], a.mega__app"), function (a) { return a.getAttribute("href") === page; });
+    megaHere.forEach(function (a, n) {
+      a.classList.add("active");
+      a.setAttribute("aria-current", "page");
+      megaToggle.classList.add("active");
+      if (n) return;
+      pick(a.closest(".mega__item"), "is-active");
+      if (a.closest(".mega__prod")) pick(a.closest(".mega__prod"), "is-active");
     });
   }
 
   /* ---------- Close mobile offcanvas after choosing a link ---------- */
   var offcanvasEl = document.getElementById("mainNav");
   if (offcanvasEl && window.bootstrap) {
-    offcanvasEl.querySelectorAll("a:not(.dropdown-toggle):not(.mega__ind)").forEach(function (a) {
+    offcanvasEl.querySelectorAll("a:not(.dropdown-toggle):not(.mega__row)").forEach(function (a) {
       a.addEventListener("click", function () {
         var oc = bootstrap.Offcanvas.getInstance(offcanvasEl);
         if (oc) oc.hide();

@@ -67,16 +67,25 @@
     }
   });
 
-  /* ---------- Industries menu: industry > product > application ---------- */
+  /* ---------- Industries menu: click an industry for its products, hover a product for its applications ---------- */
   var mega = document.querySelector(".site-header .nav-mega");
   if (mega) {
     var megaToggle = mega.querySelector(".dropdown-toggle");
     var wide = window.matchMedia("(min-width: 992px)");
     var canHover = window.matchMedia("(hover: hover)");
     var megaTimer;
-    // marks one row of a list and clears the others
-    var pick = function (item, name) {
-      [].forEach.call(item.parentNode.children, function (i) { i.classList.toggle(name, i === item); });
+    var megaItems = mega.querySelectorAll(".mega__item");
+    var megaProds = mega.querySelectorAll(".mega__prod");
+    // opens one row of a list (or closes it again) and closes the others
+    var openRow = function (item, open) {
+      [].forEach.call(item.parentNode.children, function (i) {
+        i.classList.toggle("is-open", open && i === item);
+        i.querySelector(".mega__row").setAttribute("aria-expanded", String(open && i === item));
+      });
+    };
+    // shows the applications of one product, or of none
+    var showApps = function (prod) {
+      megaProds.forEach(function (p) { p.classList.toggle("is-active", p === prod); });
     };
     // with a mouse the menu opens on hover, so a click on "Industries" opens the page itself
     var setToggle = function () {
@@ -85,34 +94,46 @@
     };
     setToggle();
     if (wide.addEventListener) wide.addEventListener("change", setToggle);
-    mega.querySelectorAll(".mega__item, .mega__prod").forEach(function (item) {
+    megaItems.forEach(function (item) {
       var link = item.querySelector(".mega__row");
-      // short wait, so moving across to the next column does not switch the list
-      link.addEventListener("mouseenter", function () { if (!canHover.matches) return; clearTimeout(megaTimer); megaTimer = setTimeout(pick, 90, item, "is-active"); });
-      link.addEventListener("mouseleave", function () { clearTimeout(megaTimer); });
-      link.addEventListener("focus", function () { if (wide.matches && canHover.matches) pick(item, "is-active"); });
+      link.setAttribute("role", "button");
+      link.setAttribute("aria-expanded", "false");
       link.addEventListener("click", function (e) {
-        if (!wide.matches) { // phone and tablet: open the next step below
+        e.preventDefault();
+        showApps(null);
+        openRow(item, !item.classList.contains("is-open"));
+      });
+    });
+    megaProds.forEach(function (prod) {
+      var link = prod.querySelector(".mega__row");
+      // short wait, so moving across to the applications does not switch the list
+      link.addEventListener("mouseenter", function () { if (!wide.matches || !canHover.matches) return; clearTimeout(megaTimer); megaTimer = setTimeout(showApps, 90, prod); });
+      link.addEventListener("mouseleave", function () { clearTimeout(megaTimer); });
+      link.addEventListener("focus", function () { if (wide.matches && canHover.matches) showApps(prod); });
+      link.addEventListener("click", function (e) {
+        if (!wide.matches) { // phone and tablet: open the applications below
           e.preventDefault();
-          var open = !item.classList.contains("is-open");
-          pick(item, "is-open");
-          item.classList.toggle("is-open", open);
-          [].forEach.call(item.parentNode.children, function (i) { i.querySelector(".mega__row").setAttribute("aria-expanded", String(open && i === item)); });
-        } else if (!canHover.matches && !item.classList.contains("is-active")) { // wide touch screen: first tap shows the next step
+          openRow(prod, !prod.classList.contains("is-open"));
+        } else if (!canHover.matches && !prod.classList.contains("is-active")) { // wide touch screen: first tap shows the applications
           e.preventDefault();
-          pick(item, "is-active");
+          showApps(prod);
         }
       });
     });
-    // open on the industry and product of the current page
+    // when the mouse leaves, the menu closes even if one of its rows was clicked
+    mega.addEventListener("mouseleave", function () {
+      if (!wide.matches || !canHover.matches) return;
+      clearTimeout(megaTimer);
+      showApps(null);
+      if (mega.contains(document.activeElement)) document.activeElement.blur();
+    });
+    // open on the industry of the current page
     var megaHere = [].filter.call(mega.querySelectorAll(".mega__row[href], a.mega__app"), function (a) { return a.getAttribute("href") === page; });
     megaHere.forEach(function (a, n) {
       a.classList.add("active");
       a.setAttribute("aria-current", "page");
       megaToggle.classList.add("active");
-      if (n) return;
-      pick(a.closest(".mega__item"), "is-active");
-      if (a.closest(".mega__prod")) pick(a.closest(".mega__prod"), "is-active");
+      if (!n) openRow(a.closest(".mega__item"), true);
     });
   }
 

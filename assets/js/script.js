@@ -67,13 +67,13 @@
     }
   });
 
-  /* ---------- Industries menu: hover an industry for its products, a product for its applications ---------- */
+  /* ---------- Industries menu: applications | industries | products: hover an industry for its products, a product for its applications ---------- */
   var mega = document.querySelector(".site-header .nav-mega");
   if (mega) {
     var megaToggle = mega.querySelector(".dropdown-toggle");
     var wide = window.matchMedia("(min-width: 992px)");
     var canHover = window.matchMedia("(hover: hover)");
-    var megaTimer, itemTimer, leaveTimer, moveX, moveY, megaX = 0, megaRight = false;
+    var megaTimer, itemTimer, leaveTimer, moveX, moveY, still = true, sideways = false;
     var megaItems = mega.querySelectorAll(".mega__item");
     var megaProds = mega.querySelectorAll(".mega__prod");
     // opens one row of a list (or closes it again) and closes the others
@@ -83,14 +83,28 @@
         i.querySelector(".mega__row").setAttribute("aria-expanded", String(open && i === item));
       });
     };
-    // shows the applications of one product, or of none
+    // computer: all three panels are as high as the highest one, but never higher than the screen
+    var megaBox = mega.querySelector(".mega");
+    var fitMega = function (grow) {
+      if (!wide.matches || !megaBox.offsetWidth) return;
+      var room = window.innerHeight - megaBox.getBoundingClientRect().top - 12;
+      megaBox.style.setProperty("--top", room + "px");
+      var high = grow ? parseFloat(megaBox.style.getPropertyValue("--mh")) || 0 : 0;
+      megaBox.style.setProperty("--mh", "0px");
+      [megaBox].concat([].slice.call(mega.querySelectorAll(".mega__panel, .mega__apps"))).forEach(function (p) { high = Math.max(high, p.offsetHeight); });
+      megaBox.style.setProperty("--mh", Math.min(high, Math.max(room, 0)) + "px");
+    };
+    // shows the applications of one product, or of the whole industry
     var showApps = function (prod) {
       megaProds.forEach(function (p) { p.classList.toggle("is-active", p === prod); });
-      if (!prod || !wide.matches) return;
-      // the box opens level with its product, but never lower than the end of the list
-      var box = prod.querySelector(".mega__apps");
-      var top = Math.min(prod.querySelector(".mega__row").offsetTop - 9, box.parentNode.closest(".mega").clientHeight + 1 - box.offsetHeight);
-      box.style.setProperty("--apps-top", Math.max(-1, top) + "px");
+      megaItems.forEach(function (i) { i.classList.toggle("has-prod", !!prod && i.contains(prod)); });
+      fitMega(!!prod);
+    };
+    // computer: one industry is always open, so no panel is empty
+    var readyMega = function () {
+      if (!wide.matches) return;
+      if (!mega.querySelector(".mega__item.is-open")) openRow(megaItems[0], true);
+      fitMega(true);
     };
     // with a mouse the menu opens on hover, so a click on "Industries" opens the page itself
     var setToggle = function () {
@@ -99,48 +113,49 @@
     };
     setToggle();
     if (wide.addEventListener) wide.addEventListener("change", setToggle);
+    mega.addEventListener("shown.bs.dropdown", readyMega);
+    mega.addEventListener("focusin", readyMega);
+    // how the mouse moves: a sideways move is on its way to another panel. Rows can also slide under a still mouse
+    mega.addEventListener("mousemove", function (e) {
+      still = e.clientX === moveX && e.clientY === moveY;
+      sideways = Math.abs(e.clientX - moveX) > Math.abs(e.clientY - moveY);
+      moveX = e.clientX; moveY = e.clientY;
+    }, true);
     megaItems.forEach(function (item) {
       var link = item.querySelector(".mega__row");
       link.setAttribute("role", "button");
       link.setAttribute("aria-expanded", "false");
       var pending = false;
-      // mouse: hovering opens the products. Only a real mouse move counts, because rows also slide under a still mouse
-      link.addEventListener("mousemove", function (e) {
-        var moved = e.clientX !== moveX || e.clientY !== moveY;
-        moveX = e.clientX; moveY = e.clientY;
-        if (!moved || pending || !wide.matches || !canHover.matches || item.classList.contains("is-open")) return;
+      link.addEventListener("mousemove", function () {
+        if (still || pending || !wide.matches || !canHover.matches) return;
+        var open = item.classList.contains("is-open");
+        if (open && !item.classList.contains("has-prod")) return;
         pending = true;
         clearTimeout(itemTimer);
-        // short wait, longer when another industry is open, so passing over a row does not switch the list
         itemTimer = setTimeout(function () {
           pending = false;
-          var box = mega.querySelector(".mega"), before = box.offsetHeight;
-          showApps(null);
-          openRow(item, true);
-          // the list may get shorter: keep the old area active so the menu does not close under the mouse
-          box.style.setProperty("--hold", Math.max(0, before - box.offsetHeight) + "px");
-        }, mega.querySelector(".mega__item.is-open") ? 170 : 60);
+          if (!open) openRow(item, true);
+          showApps(null); // staying on the open industry brings back all its applications
+        }, open ? 450 : sideways ? 320 : 110);
       });
       link.addEventListener("mouseleave", function () { if (pending) { pending = false; clearTimeout(itemTimer); } });
       link.addEventListener("click", function (e) {
         // mouse click opens the industry page; touch and keyboard open and close the list
         if (wide.matches && canHover.matches && e.detail > 0) return;
         e.preventDefault();
+        openRow(item, wide.matches || !item.classList.contains("is-open"));
         showApps(null);
-        openRow(item, !item.classList.contains("is-open"));
       });
     });
     megaProds.forEach(function (prod) {
       var link = prod.querySelector(".mega__row");
       // a mouse on its way to the applications may cross other products: wait longer before switching
       var waiting = false;
-      link.addEventListener("mousemove", function (e) {
-        var moved = e.clientX !== moveX || e.clientY !== moveY;
-        moveX = e.clientX; moveY = e.clientY;
-        if (!moved || waiting || !wide.matches || !canHover.matches || prod.classList.contains("is-active")) return;
+      link.addEventListener("mousemove", function () {
+        if (still || waiting || !wide.matches || !canHover.matches || prod.classList.contains("is-active")) return;
         waiting = true;
         clearTimeout(megaTimer);
-        megaTimer = setTimeout(function () { waiting = false; showApps(prod); }, megaRight && mega.querySelector(".mega__prod.is-active") ? 280 : 70);
+        megaTimer = setTimeout(function () { waiting = false; showApps(prod); }, sideways ? 280 : 70);
       });
       link.addEventListener("mouseleave", function () { waiting = false; clearTimeout(megaTimer); });
       link.addEventListener("focus", function () { if (wide.matches && canHover.matches) showApps(prod); });
@@ -154,11 +169,6 @@
         }
       });
     });
-    mega.addEventListener("mousemove", function (e) {
-      if (Math.abs(e.clientX - megaX) < 3) return;
-      megaRight = e.clientX > megaX;
-      megaX = e.clientX;
-    });
     // leaving by accident does not close the menu at once; after that it closes even if a row was clicked
     mega.addEventListener("mouseleave", function () {
       if (!wide.matches || !canHover.matches) return;
@@ -167,14 +177,14 @@
       leaveTimer = setTimeout(function () {
         mega.classList.remove("is-leaving", "is-closed");
         showApps(null);
-        mega.querySelector(".mega").style.removeProperty("--hold");
         if (mega.contains(document.activeElement)) document.activeElement.blur();
       }, 220);
     });
-    mega.addEventListener("mouseenter", function () { clearTimeout(leaveTimer); mega.classList.remove("is-leaving"); });
+    mega.addEventListener("mouseenter", function () { clearTimeout(leaveTimer); mega.classList.remove("is-leaving"); readyMega(); });
     // Esc closes the menu
     document.addEventListener("keydown", function (e) {
       if (e.key !== "Escape" || !wide.matches || !(mega.matches(":hover") || mega.contains(document.activeElement))) return;
+      clearTimeout(itemTimer); clearTimeout(megaTimer);
       showApps(null);
       mega.classList.add("is-closed");
       if (mega.contains(document.activeElement)) megaToggle.focus();

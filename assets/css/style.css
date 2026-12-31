@@ -301,9 +301,6 @@ img { max-width: 100%; }
 .mega__products a:hover, .mega__products a:focus-visible, .mega__products a.active { border-color: #9fd3e8; background: #f3fafd; color: var(--ww-navy); }
 .mega__products a:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(3, 27, 78, .09); }
 .mega__products a:hover i { transform: translate(2px, -2px); }
-.mega__chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.mega__chips li { padding: 9px 15px 7px; border-radius: 999px; background: #eef4fb; font-weight: 600; font-size: 14px; line-height: 1.3; color: var(--ww-navy); }
-.mega .mega__note { margin-top: 20px; font-size: 15px; line-height: 1.5; color: #55627a; }
 .mega__all { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; line-height: 1.3; color: var(--ww-navy); }
 .mega__all i { transition: transform .2s ease; }
 .mega__all:hover, .mega__all:focus-visible { color: var(--ww-cyan); }
@@ -383,8 +380,6 @@ img { max-width: 100%; }
   .mega__panel { display: none; padding: 8px 2px 12px; }
   .mega__item.is-open > .mega__panel { display: block; }
   .mega__products { display: grid; gap: 8px; }
-  .mega__chips li { background: #fff; }
-  .mega .mega__note { margin-top: 12px; padding-inline: 6px; }
   .mega__main .mega__all { margin: 12px 6px 0; }
   .mega__all--industries { margin: 10px 8px 8px; }
 }
